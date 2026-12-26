@@ -1,0 +1,185 @@
+/* The same CV components render on the actual monitor and in the HTML menu. */
+#name{font-size:clamp(3.25rem,5.3vw,6.7rem);max-width:100%;text-wrap:balance;letter-spacing:-.06em}
+#intro{font-size:clamp(1rem,1.28vw,1.3rem);max-width:min(29.5vw,39ch);margin:.95em 0 1.48em;line-height:1.48}
+.hero-actions,.cv-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-actions .primary,.hero-actions .cv-download{padding:12px clamp(12px,1.5vw,25px);font-size:clamp(.95rem,1.15vw,1.15rem);line-height:1.45}
+.cv-download{display:inline-flex;align-items:center;gap:.5em;border-radius:32px;color:var(--ink);border:1.5px solid var(--line);background:var(--surface);text-decoration:none;font-weight:850;white-space:nowrap}
+.cv-download:before{content:'';width:1em;height:1em;background:currentColor;clip-path:polygon(43% 0,57% 0,57% 49%,77% 29%,87% 39%,50% 77%,13% 39%,23% 29%,43% 49%,43% 0,0 0,0 96%,100% 96%,100% 84%,0 84%,0 0)}
+.cv-download:hover{background:var(--pale)}
+#display-ui #os-name{font-size:6.15cqw}
+#display-ui #os-apps{inset:2cqh auto 2cqh 1.5cqw;gap:.5cqh;width:11.8cqw}
+#os-apps .shortcut{padding:.55cqw .15cqw;gap:.46cqw;min-width:0}
+#os-apps .shortcut span{font-size:clamp(11px,1.5cqw,23px)}
+#os-apps .shortcut .sprite{width:min(6.1cqw,12.4cqh)}
+#os-taskbar button{padding-inline:.64em}
+#display-ui .os-titlebar h2{font-size:clamp(15px,2.95cqw,30px)}
+@container window (max-width:285px){
+  #display-ui .os-titlebar h2{font-size:clamp(11px,6.7cqw,15px)}
+}
+@container display (max-width:1040px){#os-taskbar #os-audio span{display:none}}
+@container display (max-width:800px){#os-tasks span{display:none}}
+@container display (max-width:690px){
+  #display-ui #os-apps{width:15%;left:.25cqw}
+  #os-taskbar button{padding-inline:1.3cqw}
+  #os-apps .shortcut span{font-size:clamp(10px,1.99cqw,13px)}
+}
+@container display (orientation:portrait){
+  #display-ui #os-name{font-size:11.7cqw}
+  #display-ui #os-apps{inset:auto 1% 2.25cqh;width:auto;gap:0;justify-content:space-between}
+  #os-apps .shortcut{width:25%;gap:2cqw;padding:1.9cqw .05cqw}
+  #os-apps .shortcut span{font-size:clamp(9px,3.7cqw,17px);letter-spacing:-.02em}
+  #os-apps .shortcut .sprite{width:12.2cqw}
+  #os-tasks span,#os-start span{display:none}
+  #os-taskbar button{padding-inline:1cqw}
+}
+@container display (max-width:265px){
+  #display-ui #os-apps{inset:auto 1% 1.6cqh}
+  #os-apps .shortcut span{font-size:8.9px}
+  #os-taskbar .sprite,#os-taskbar #os-start img{width:18px}
+  #os-taskbar #os-audio,#os-taskbar #desktop-home{min-width:20px;padding:0}
+  #os-taskbar{padding:3px}
+}
+#panel{container:panel / inline-size}
+#panel-title{padding-right:28px}
+.cv-page{--text:var(--ink);--hint:var(--muted);--tone:var(--green);--tag:var(--pale);--edge-color:var(--line);--sheet:var(--surface);--deep:var(--btn);display:flex;flex-direction:column;gap:1.12em;flex:none;min-width:0;color:var(--text);line-height:1.46;font-weight:620;overflow-wrap:anywhere}
+#display-ui .cv-page{--text:#392449;--hint:#67566b;--tone:#7b4184;--tag:#eedffc;--edge-color:#e6d4e4;--sheet:#fff;--deep:#77448c;font-size:clamp(14px,2cqw,20px)}
+.cv-page h3,.cv-page h4{font:800 1.18em/1.2 var(--display);letter-spacing:-.024em;margin:0}
+.cv-choices{display:flex;align-items:stretch;flex-wrap:wrap;gap:.42em}
+.cv-choice,.cv-button,.cv-actions .cv-download{background:var(--tag);color:var(--text);border-radius:1.5em;padding:.57em .91em;font-size:.91em;font-weight:850;line-height:1.2;min-height:36px;border:0}
+.cv-choice[aria-pressed=true],.cv-button:hover,.cv-actions .cv-download{background:var(--deep);color:white}
+.cv-choice:hover,.cv-page a:hover{box-shadow:0 0 0 2px var(--tone)}
+.cv-view{outline:none}
+.cv-entry{padding:.95em 0;border-top:1px solid var(--edge-color)}
+.cv-entry:first-child{border:0;padding-top:0}
+.cv-entry:last-child{padding-bottom:.35em}
+.cv-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.3em .8em;flex-wrap:wrap}
+.cv-date,.cv-note,.cv-all,.cv-doi{font-weight:850;color:var(--tone);font-size:.92em}
+.cv-position,.cv-note,.cv-location{margin-top:.23em}
+.cv-entry>h3{margin-top:.32em}
+.cv-location{font-size:.96em;color:var(--hint)}
+.cv-more summary{cursor:pointer;color:var(--tone);font-size:.92em;line-height:1.3;font-weight:850;padding:.52em 0 .12em}
+.cv-more summary:hover{text-decoration:underline}
+.cv-more summary:focus-visible{outline:2px solid var(--tone)}
+.cv-bullets{margin:.66em 0 0;padding-left:1.18em;font-size:.95em;color:var(--hint)}
+.cv-bullets li+li{margin-top:.42em}
+.cv-tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45em;margin:.55em 0 1.3em;padding:0}
+.cv-tags li{background:var(--tag);padding:.35em .72em;border-radius:.56em;font-weight:720;font-size:.93em}
+.cv-identity,.cv-contact{display:flex;align-items:center;gap:.94em}
+.cv-identity h3,.cv-contact h3{font-size:1.55em}
+.headshot{display:block;flex:none;width:clamp(63px,16cqw,112px);aspect-ratio:1/1.12;object-fit:cover;object-position:50% 36%;border-radius:22%;border:2px solid var(--edge-color);background:white}
+.cv-bio>p{margin-top:.85em}
+.cv-actions{margin-top:1.2em;gap:.6em}
+.os-content:has(.cv-contact) .cv-page{margin-block:auto}
+.cv-contact{flex-direction:column;text-align:center;gap:.32em}
+.cv-contact img{margin-bottom:.25em}
+.cv-contact .cv-location{margin:0}
+.cv-links{margin-top:.7em;display:flex;flex-direction:column;align-items:center;gap:.52em;max-width:100%}
+.cv-links a{display:block;padding:.2em .45em;max-width:100%;font-weight:850;color:var(--tone);text-underline-offset:.17em}
+.cv-links .cv-download{display:flex;background:var(--deep);color:#fff;padding:.62em 1em;font-size:.95em;margin-top:.21em}
+.cv-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:2.4cqw}
+.cv-project{flex-direction:column;justify-content:start;align-items:stretch;background:var(--sheet);border:2px solid var(--text);border-radius:14px;overflow:hidden;box-shadow:0 4px var(--text);text-align:left;min-width:0}
+.cv-project:hover{transform:translateY(-3px)}
+.cv-illustration{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.cv-project .cv-illustration{border-bottom:2px solid var(--text)}
+.cv-project div{padding:.77em .9em;display:grid;gap:.26em}
+.cv-project strong{font:800 1.22em/1.16 var(--display);letter-spacing:-.035em}
+.cv-project span,.cv-switch span{color:var(--tone);font-size:.9em;font-weight:800}
+.cv-switch{display:flex;gap:.55em;margin-bottom:1.1em;align-items:center}
+.cv-switch span{margin-left:auto}
+.cv-switch .cv-button{min-width:34px;padding:.4em .6em}
+.cv-study{display:grid;grid-template-columns:40% 1fr;gap:1.25em;align-items:center}
+.cv-study h3{margin:.36em 0;font-size:1.25em}
+.cv-study img{border-radius:.8em;border:2px solid var(--edge-color)}
+.cv-doi{display:inline-block;margin-top:.3em;text-underline-offset:.17em}
+@container (max-width:520px){
+  .cv-page{font-size:1rem;gap:.9em}
+  .cv-choice,.cv-actions .cv-button,.cv-actions .cv-download{font-size:.875em;padding:.52em .78em}
+  .cv-tiles{grid-template-columns:1fr;gap:1.1em}
+  .cv-project{display:grid;grid-template-columns:34% 1fr;align-items:center}
+  .cv-project div{padding:.75em}
+  .cv-project strong{font-size:1.1em}
+  .cv-project .cv-illustration{height:100%;min-height:78px;border:0;border-right:2px solid var(--text)}
+  .cv-study{display:block}
+  .cv-study img{width:min(76%,280px);margin:0 auto .75em}
+  .cv-study h3{font-size:1.16em}
+  .cv-entry{padding:.78em 0}
+  .cv-page[data-section=experience] .cv-choice{font-size:.87em;padding:.5em .7em}
+  .cv-page[data-section=experience] .cv-heading{gap:.12em .55em}
+  .cv-page[data-section=experience] .cv-position{margin-top:.1em}
+  .cv-identity h3,.cv-contact h3{font-size:1.23em}
+  .cv-identity .cv-note{font-size:.85em}
+}
+@container (max-width:300px){
+  .cv-switch span{display:none}
+  .cv-all{margin-right:auto}
+  .cv-choices{gap:.35em}
+  .cv-project strong{font-size:1.04em}
+  .cv-identity{flex-wrap:wrap}
+}
+@media(max-width:1060px){
+  header{gap:2vw}
+  nav{gap:2.2vw}
+  .hero-actions{gap:8px}
+  .hero-actions .primary,.hero-actions .cv-download{font-size:.94rem;padding:12px 14px}
+}
+@media(max-width:760px),(max-width:980px) and (orientation:portrait){
+  #name{font-size:clamp(2.32rem,9vw,4rem)}
+  #intro{max-width:46ch;font-size:1rem;line-height:1.36;margin:9px 0 14px}
+  .hero-actions{justify-content:center}
+  .hello{font-size:1.03rem}
+  #role{font-size:1.27rem}
+  header{gap:9px}
+  nav{gap:3vw}
+  .intro{padding:14px 14px 0}
+}
+@media(max-width:660px){
+  header{display:grid;grid-template-columns:1fr auto;gap:6px;justify-items:center;padding-top:10px}
+  header .brand{margin:0;justify-self:start}
+  header .brand span{display:inline;font-size:1.03rem}
+  header nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:5px;width:100%}
+  header nav button{font-size:clamp(.85rem,3.9vw,1.05rem);min-height:37px}
+  #name{font-size:clamp(2.15rem,9.7vw,3.65rem);margin-bottom:5px}
+  #intro{font-size:.95rem}
+  #stage{height:clamp(287px,min(91vw,47svh),590px)}
+}
+@media(max-width:355px){
+  .hero-actions .primary,.hero-actions .cv-download{font-size:.87rem;padding:10px 12px}
+  header nav button{font-size:.82rem}
+}
+@container window (min-width:591px){
+  .cv-tiles{width:96%;margin-inline:auto}
+}
+@container window (max-width:375px){
+  .cv-contact .headshot{width:54px}
+  .cv-links{gap:.38em;margin-top:.52em}
+}
+@container window (max-width:245px){
+  .cv-page .cv-contact h3{font-size:1.05em}
+  .cv-page .cv-links a{font-size:.9em;padding-inline:.25em}
+  .cv-page .cv-links .cv-download{padding-inline:.65em}
+}
+/* Reserve the same reading area for both tabs on a phone. */
+@media(max-width:980px) and (orientation:portrait){
+  .studying #detail{min-height:min(58svh,500px)}
+  .studying .cv-tiles{gap:1em}
+  .studying .cv-project .cv-illustration{min-height:clamp(80px,13.5svh,118px)}
+  .studying .cv-project{grid-template-columns:41% 1fr}
+}
+@media(max-width:980px) and (orientation:landscape){
+  .studying #detail{inset:0 auto 0 2vw;margin:auto 0;width:45vw;max-height:94svh;border-radius:22px;padding:20px}
+  .studying #detail::backdrop{background:#21112f17}
+  .studying #close{right:14px;top:12px}
+  .studying{overflow-x:clip}
+}
+@container panel (max-width:290px){
+  .studying #panel-title{font-size:clamp(1.25rem,10cqw,1.6rem)}
+  .studying .cv-choice{padding:.42em .57em;font-size:.78rem}
+  .studying .cv-choices{gap:.25em}
+}
+@container panel (max-width:340px){
+  .cv-page[data-section=about] .cv-choices{gap:.3em}
+  .cv-page[data-section=about] .cv-choice{padding-inline:.56em;font-size:.84em}
+}
+@container panel (max-width:264px){
+  .cv-page[data-section=about] .cv-choices{display:grid;grid-template-columns:1fr 1fr}
+}

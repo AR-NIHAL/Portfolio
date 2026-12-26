@@ -1,0 +1,61 @@
+/* The static title card is inline in index.html for the first paint. */
+#back-room[hidden]{display:none}
+.playing-intro{overflow:hidden}
+#skip-intro{position:absolute;top:max(env(safe-area-inset-top),3.6vh);right:clamp(16px,3.4vw,65px);border-radius:24px;border:1px solid #ffffff45;font-size:.938rem;line-height:1.2;gap:10px;padding:12px 19px;color:#fffbfd;background:#24184485;backdrop-filter:blur(12px);z-index:3}
+#skip-intro:hover{background:#27194b}
+#skip-intro:focus-visible{outline-color:#fff}
+#intro-screen.reveal .twilight{animation:unveil .64s cubic-bezier(.51,0,.25,1) forwards}
+#intro-screen.reveal .film-heading{opacity:0;transition:opacity .24s}
+#intro-screen.reveal:before,#intro-screen.reveal:after{animation:mattes 2.34s ease-in-out forwards}
+@keyframes unveil{to{opacity:0;visibility:hidden}}
+@keyframes mattes{0%{height:2.3svh}22%,58%{height:7svh}100%{height:0}}
+.playing-intro .site{opacity:0}
+.arriving .site{opacity:1}
+.arriving .site header,.arriving .site footer,.arriving .site .intro{opacity:var(--copy,0)}
+.arriving .site .intro{translate:0 calc(14px * (1 - var(--copy,0)))}
+.arriving #stage{translate:calc(-28.65% * var(--track,1)) 0}
+.arriving #stage .shadow{opacity:calc(.7 * var(--shade,0))}
+.playing-intro #hotspots{visibility:hidden}
+#replay{border-radius:10px;position:relative;text-align:left}
+#replay:disabled{cursor:default;opacity:1}
+#replay:not(:disabled):hover img{transform:rotate(-8deg) scale(1.08)}
+#replay img{transition:transform .25s ease}
+#replay:after{position:absolute;top:calc(100% + 6px);left:0;padding:6px 12px;white-space:nowrap;content:"Replay intro";font:800 .87rem/1.4 Body,sans-serif;color:var(--surface);background:var(--ink);border-radius:12px;opacity:0;pointer-events:none;transition:opacity .15s .23s}
+#replay:not(:disabled):is(:hover,:focus-visible):after{opacity:1}
+#scene{overflow:clip;border-radius:clamp(18px,3vw,42px)}
+#hotspots{transition:opacity .16s}
+.close-up #hotspots{opacity:0;visibility:hidden;pointer-events:none}
+#back-room{position:absolute;left:50%;bottom:4%;translate:-50% 0;border-radius:26px;color:var(--ink);background:var(--surface);padding:11px 21px;border:1px solid var(--line);font-size:1rem;box-shadow:0 3px 18px #210e3229;white-space:nowrap;z-index:4;gap:8px}
+#back-room .icon{width:17px}
+.inspecting .intro{opacity:0;pointer-events:none}
+.inspecting .intro>*{pointer-events:none}
+.intro{transition:opacity .38s}
+.inspecting dialog::backdrop{background:#21112f17;backdrop-filter:none}
+.inspecting #stage .shadow{opacity:0}
+.inspecting .instructions{visibility:hidden}
+.inspecting #scene{box-shadow:0 8px 34px #411a5420}
+@media(min-width:981px){
+ .inspecting:not(.focused) #scene{clip-path:inset(4% 1.5% round 32px)}
+ .inspecting.focused header,.inspecting.focused footer{opacity:0}
+ .inspecting dialog{width:min(33.7vw,535px);max-height:84svh;margin:auto 0 auto max(2.15vw,calc((100vw - 2000px) / 2 + 32px));padding:clamp(22px,2.2vw,36px)}
+ .inspecting .picker{gap:5px}
+ .inspecting .picker button{padding:9px 10px}
+}
+@media(max-width:980px){
+ .inspecting header,.inspecting footer{opacity:0;pointer-events:none}
+ .inspecting dialog{margin:auto auto 0;top:auto;width:min(100%,610px);max-height:58svh;border-radius:27px 27px 0 0;padding:24px 25px max(26px,env(safe-area-inset-bottom));box-shadow:0 -15px 60px #3020443b}
+ .inspecting #panel-title{font-size:2rem;margin-bottom:12px}
+ .inspecting article img{width:min(100%,34svh);margin:12px auto}
+ .inspecting dialog::backdrop{background:linear-gradient(transparent 31%,#21112f52 67%)}
+ .inspecting #stage{translate:var(--shot-x,0px) var(--shot-y,0px)}
+ #stage{transition:translate .65s cubic-bezier(.65,0,.35,1)}
+ .playing-intro #stage{transition:none}
+}
+@media(max-width:760px),(max-width:980px) and (orientation:portrait){
+ .arriving #stage{translate:0 calc(-112px * var(--track,1))}
+ #skip-intro{font-size:.875rem;padding:12px 17px;top:5svh}
+}
+@media(max-height:500px){
+ .inspecting dialog{max-height:88svh}
+}
+@media(prefers-reduced-motion: reduce){body:not(.booting) #intro-screen{display:none!important}}

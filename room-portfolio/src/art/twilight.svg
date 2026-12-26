@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#171435"/>
+      <stop offset=".32" stop-color="#332665"/>
+      <stop offset=".56" stop-color="#594690"/>
+      <stop offset=".73" stop-color="#a962a1"/>
+      <stop offset=".85" stop-color="#f18b9e"/>
+      <stop offset=".96" stop-color="#ffd4a7"/>
+      <stop offset="1" stop-color="#ffdcad"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#d487ac"/>
+      <stop offset=".15" stop-color="#9975b1"/>
+      <stop offset=".45" stop-color="#625298"/>
+      <stop offset=".8" stop-color="#403477"/>
+      <stop offset="1" stop-color="#292153"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#765297"/>
+      <stop offset="1" stop-color="#df83a4"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#594482"/>
+      <stop offset="1" stop-color="#96649b"/>
+    </linearGradient>
+    <linearGradient id="forest" x2="0" y2="1">
+      <stop stop-color="#413265"/>
+      <stop offset="1" stop-color="#2c2757"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#ffb65f"/>
+      <stop offset=".6" stop-color="#fff7b8"/>
+      <stop offset="1" stop-color="#ffad58"/>
+    </linearGradient>
+    <linearGradient id="roof" x2=".38" y2="1">
+      <stop stop-color="#a76284"/>
+      <stop offset=".14" stop-color="#70436a"/>
+      <stop offset="1" stop-color="#3d2e51"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#ffdd8c" stop-opacity=".86"/>
+      <stop offset=".37" stop-color="#ffbb77" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#ff837f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#261953" stop-opacity=".68"/>
+      <stop offset=".62" stop-color="#311e60" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#251750" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#fff6bd" stop-opacity=".4"/>
+      <stop offset=".27" stop-color="#ffe7bb" stop-opacity=".2"/>
+      <stop offset=".65" stop-color="#efb2e1" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#efb2e1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dusk">
+      <stop offset=".52" stop-color="#131031" stop-opacity="0"/>
+      <stop offset="1" stop-color="#090929" stop-opacity=".39"/>
+    </radialGradient>
+    <g id="starfield" fill="#f9e4ff">
+      <circle cx="4" cy="53" r="1.15"/><circle cx="129" cy="80" r="1.7"/>
+      <circle cx="65" cy="15" r="1"/><circle cx="226" cy="124" r=".85"/>
+      <circle cx="152" cy="196" r="1.25"/><circle cx="195" cy="75" r="1.02"/>
+      <circle cx="275" cy="58" r=".85"/><circle cx="85" cy="146" r="1.65"/>
+      <circle cx="341" cy="92" r="1.2"/><circle cx="32" cy="192" r=".8"/>
+      <circle cx="389" cy="45" r="1.3"/><circle cx="301" cy="167" r="1.65"/>
+      <circle cx="50" cy="84" r=".86"/><circle cx="99" cy="108" r=".82"/>
+      <circle cx="204" cy="162" r="1.28"/><circle cx="248" cy="17" r="1"/>
+    </g>
+    <g id="light">
+      <circle r="20" fill="url(#aura)" opacity=".75"/>
+      <circle r="2.8" fill="#fff2a4"/>
+      <circle r="1.25" fill="#fffce0"/>
+    </g>
+    <g id="pine">
+      <path d="M-4 0 -1-167 3-128 5 0Z"/>
+      <path d="M0-208q-3 18-14 33l8-3q-4 13-16 25l11-2q-7 12-19 22l15-3q-5 12-20 23l16-3q-7 15-25 26l16-2-6 6 13-4q-5 15-27 28l15-1-7 6 16-4q-5 15-34 30l21-3-8 7 27-7-4 6 22-11 17 8-6-6 27 8-7-7 13 2q-16-11-29-29l14 5-6-6 13 1Q25-76 22-89l16 4-7-7 11 2q-14-10-24-25l16 3q-11-11-18-24l13 5q-13-14-17-25l9 3q-9-10-14-25l7 4Q6-187 0-208"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#pine" transform="scale(.41 .53)"/>
+      <use xlink:href="#pine" transform="translate(28) scale(.39 .44)"/>
+      <use xlink:href="#pine" transform="translate(52) scale(.56 .73)"/>
+      <use xlink:href="#pine" transform="translate(78) scale(.36 .48)"/>
+      <use xlink:href="#pine" transform="translate(94) scale(.34 .58)"/>
+      <use xlink:href="#pine" transform="translate(119) scale(.64 .8)"/>
+      <use xlink:href="#pine" transform="translate(154) scale(.36 .48)"/>
+      <use xlink:href="#pine" transform="translate(178) scale(.48 .62)"/>
+      <use xlink:href="#pine" transform="translate(209) scale(.5 .46)"/>
+      <use xlink:href="#pine" transform="translate(222) scale(.42 .54)"/>
+    </g>
+    <g id="reed">
+      <path d="M-6 2Q-12-29-27-45-10-37 0-12-4-49-16-69 1-51 4-13 11-45 31-58 15-38 9-11 22-31 41-33 24-22 12 1Z"/>
+      <path d="M0-6Q-6-70 8-90 4-60 6-6Z"/>
+    </g>
+    <g id="drift">
+      <path d="M0 0q22-13 53-10 21-23 55-18 35-40 91-20 20-1 42 18 57-12 87 9 37-7 54 5 52-2 75 11L339-2 199-4 142 2Z" fill="#ab70b1"/>
+      <path d="M0 0q102-6 179-5l109-6-38 6 137-2 70 2-79 1-38 3-137-3L136 4Z" fill="#f3a1ba"/>
+      <path d="M85 11l79-3 76 1-54 3zm192-8 98 1-39 4Z" fill="#ffc4b9"/>
+    </g>
+    <g id="ripples" fill="none" stroke-linecap="round" stroke-width="2">
+      <path d="M0 0h86m22 0h25m117-1h64M52 7h15m118 0h87m-144 6h26M80 22h80m16 0h16m98 9h31m-275 5h39M185 49h75m-147 6h53m89-15h19"/>
+    </g>
+    <style>
+      @keyframes blink {0%,100%{opacity:.34}50%{opacity:1}}
+      @keyframes shimmer {0%,100%{opacity:.48;transform:translateX(-3px)}50%{opacity:.9;transform:translateX(3px)}}
+      @keyframes float {0%,100%{opacity:.5;transform:translate(0,4px)}52%{opacity:1;transform:translate(5px,-8px)}}
+      .blink{animation:blink 4s ease-in-out infinite}
+      .water{animation:shimmer 2.9s ease-in-out infinite}
+      .fly{animation:float 5s ease-in-out infinite}
+      .late{animation-delay:-2.2s}
+      @media (prefers-reduced-motion:reduce){.blink,.water,.fly{animation:none}}
+    </style>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1600V723H0Z"/>
+  <ellipse cx="799" cy="361" rx="618" ry="344" fill="url(#shade)"/>
+  <g opacity=".54">
+    <use xlink:href="#starfield" x="12" y="15"/>
+    <use xlink:href="#starfield" x="437" y="-15"/>
+    <use xlink:href="#starfield" x="841" y="-34"/>
+    <use xlink:href="#starfield" x="1220" y="30"/>
+    <use xlink:href="#starfield" x="32" y="226"/>
+    <use xlink:href="#starfield" x="1165" y="216"/>
+  </g>
+  <g class="blink" fill="#fff3c6">
+    <circle cx="1290" cy="146" r="2.6"/><circle cx="161" cy="361" r="2.5"/>
+    <circle cx="521" cy="138" r="2.2"/><circle cx="1184" cy="327" r="2.3"/>
+    <circle cx="722" cy="109" r="2"/>
+  </g>
+  <g class="blink late" fill="#ffe8e8">
+    <circle cx="1382" cy="337" r="2.6"/><circle cx="974" cy="139" r="2.1"/>
+    <circle cx="371" cy="257" r="1.95"/><circle cx="1454" cy="102" r="2.4"/>
+    <circle cx="204" cy="162" r="2.6"/>
+  </g>
+  <circle cx="325" cy="252" r="195" fill="url(#moonlight)"/>
+  <path d="M341 197a58 58 0 1 0 40 82q-37 19-65-14t25-68Z" fill="#fff2ca"/>
+  <g opacity=".46">
+    <use xlink:href="#drift" transform="translate(-126 325) scale(1.27 .68)"/>
+    <use xlink:href="#drift" transform="translate(1144 304) scale(1.36 .7)"/>
+  </g>
+  <g opacity=".72">
+    <use xlink:href="#drift" transform="translate(958 510) scale(1.34 .78)"/>
+    <use xlink:href="#drift" transform="translate(156 517) scale(1.05 .73)"/>
+    <use xlink:href="#drift" transform="translate(540 570) scale(.65 .34)"/>
+  </g>
+  <path fill="#ffc4b7" opacity=".54" d="M301 557l124-3 88 4-42 3zm156 32 206 2-68 3zm465-43 176-3-47 6zm-72 44 55-4 126 4-104 3z"/>
+  <ellipse fill="url(#aura)" cx="817" cy="695" rx="428" ry="170" opacity=".55"/>
+  <path fill="url(#mist)" d="M0 430 128 414 210 492 246 471 332 533 388 500 469 562 510 561 556 584 639 624 693 618 726 633 775 615 809 619 840 601 865 594 922 550 963 568 1007 545 1041 560 1103 534 1185 482 1216 499 1277 445 1326 392 1362 427 1408 402 1463 438 1544 397 1600 384V724H0Z"/>
+  <path fill="#fbb1b1" opacity=".6" d="m754 632 86-31 25-7 57-44 41 18 44-23 34 15-35-8-45 26-37-20-18 28-9-4-34 22-26 1zm371-109 60-41 31 17 61-54 49-53-34 63-19 1-37 44-18 11-31-19zM324 545l64-45 81 62-68-33-15-19-28 30 1-10z"/>
+  <path fill="url(#ridge)" d="M0 415Q103 466 164 460L238 516 283 511 332 558 368 554 406 591 491 607 587 632 653 654Q694 648 744 667L791 670 879 644Q964 626 1020 589L1059 585 1181 550 1235 531 1265 535 1323 482 1361 475 1438 426 1473 437 1600 369V723H0Z"/>
+  <g fill="#775284" opacity=".8">
+    <use xlink:href="#grove" transform="translate(462 713) scale(.53 .52)"/>
+    <use xlink:href="#grove" transform="translate(577 717) scale(.44 .39)"/>
+    <use xlink:href="#grove" transform="translate(677 720) scale(.66 .24)"/>
+    <use xlink:href="#grove" transform="translate(815 717) scale(.48 .33)"/>
+    <use xlink:href="#grove" transform="translate(893 720) scale(.61 .58)"/>
+  </g>
+  <g fill="#ffcb94" opacity=".86">
+    <path d="M619 688h5v5h-5zm9 1h4v4h-4zm63 13h7v4h-7zm13-2h4v5h-4zm40 0h3v4h-3zm91 4h4v3h-4zm15-3h6v4h-6zm15-2h4v4h-4z"/>
+    <circle cx="800" cy="700" r="2.2"/><circle cx="724" cy="705" r="1.7"/>
+  </g>
+  <path fill="url(#lake)" d="M0 712H1600V1000H0Z"/>
+  <ellipse cx="808" cy="717" rx="290" ry="64" fill="url(#aura)" opacity=".42"/>
+  <g stroke="#f6c4cc" opacity=".5">
+    <use xlink:href="#ripples" transform="translate(593 720) scale(1.6 .7)"/>
+    <use xlink:href="#ripples" transform="translate(411 766) scale(1.16 .66)"/>
+    <use xlink:href="#ripples" transform="translate(773 757) scale(.76 .66)"/>
+    <use xlink:href="#ripples" transform="translate(956 791) scale(1.49 1.17)"/>
+    <use xlink:href="#ripples" transform="translate(495 837) scale(1.27 1.2)" opacity=".42"/>
+  </g>
+  <g stroke="#433863">
+    <use xlink:href="#ripples" transform="translate(401 803) scale(1.6 .9)" opacity=".44"/>
+    <use xlink:href="#ripples" transform="translate(866 857) scale(1.83 .86)" opacity=".45"/>
+    <use xlink:href="#ripples" transform="translate(622 930) scale(1.58 .9)" opacity=".64"/>
+  </g>
+  <path fill="#574780" opacity=".56" d="M0 716H521l83 8-134 5 58 5-135 5 30 10-74 13 53 7-94 9 54 7-112 23 62 14-148 58L0 923ZM1600 717H944l-71 10 77 7-24 7 93 3-26 9 85 6-44 8 217 5-15 9 113 4-58 27 309 59Z"/>
+  <g fill="url(#forest)">
+    <path d="M0 583Q228 602 343 662L467 680 529 702 626 715 351 726 0 736Z"/>
+    <path d="M1600 584Q1376 627 1221 660L1062 685 949 704 870 719 1047 721 1600 735Z"/>
+  </g>
+  <g fill="#433467">
+    <use xlink:href="#grove" transform="translate(35 697) scale(1.34 1.49)"/>
+    <use xlink:href="#grove" transform="translate(290 697) scale(.71 .96)"/>
+    <use xlink:href="#grove" transform="translate(400 710) scale(.67 .69)"/>
+    <use xlink:href="#grove" transform="translate(508 711) scale(.41 .38)"/>
+    <use xlink:href="#grove" transform="translate(921 716) scale(.59 .49)"/>
+    <use xlink:href="#grove" transform="translate(1021 707) scale(.68 .84)"/>
+    <use xlink:href="#grove" transform="translate(1144 709) scale(1.19 1.24)"/>
+    <use xlink:href="#grove" transform="translate(1319 697) scale(1.22 1.61)"/>
+  </g>
+  <path fill="#2a2048" d="M942 725q90-21 198-20l152-16q140-91 308-77v136l-157 11-147-18-99-1-77-7-76-1Z"/>
+  <g fill="#302454">
+    <use xlink:href="#pine" transform="translate(989 721) scale(.47 .65)"/>
+    <use xlink:href="#pine" transform="translate(1056 716) scale(.76 .96)"/>
+    <use xlink:href="#pine" transform="translate(1291 719) scale(.95 1.04)"/>
+    <use xlink:href="#pine" transform="translate(1351 715) scale(1.1 1.46)"/>
+    <use xlink:href="#pine" transform="translate(1426 727) scale(.92 1.18)"/>
+  </g>
+  <ellipse fill="url(#aura)" cx="1143" cy="671" rx="183" ry="116" opacity=".66"/>
+  <path d="M1217 591v-46h24v65z" fill="#493451"/>
+  <path fill="#996383" d="M1213 538h33v11h-33z"/>
+  <path fill="none" stroke="#e5b9c8" stroke-linecap="round" opacity=".36" stroke-width="8" d="M1228 523c-62-41 65-41 13-79"/>
+  <path fill="#3d2642" d="M1064 712 1149 547 1308 699l-51 16-101 7z"/>
+  <path fill="url(#roof)" d="M1145 540l96 24 89 139-105 8Z"/>
+  <path d="M1150 541l90 22 87 135" stroke="#e1959c" stroke-width="5" fill="none"/>
+  <path d="m1173 550 77 154m-53-148 81 148m-54-142 80 142" stroke="#392946" stroke-width="4" opacity=".44"/>
+  <path d="M1064 715l82-164 78 164Z" fill="#a85d55"/>
+  <path d="M1084 711l62-128 60 128Z" fill="url(#glass)"/>
+  <path d="M1080 716l66-134 65 134zm20-50h91m-45-82v128m-22 0v-84m44 0v84" fill="none" stroke="#61343d" stroke-width="6"/>
+  <path d="M1057 709l89-171 87 171" stroke="#36233e" fill="none" stroke-linecap="round" stroke-width="17"/>
+  <path d="M1056 706l90-168 85 168" stroke="#f5a380" fill="none" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M1049 711h190v9h-190z" fill="#694050"/>
+  <path d="M1050 711h186" stroke="#ffa073" stroke-width="4"/>
+  <path d="M1049 713v-24h52v23m-35-22v23m17-23v23m98 0v-24h60v23m-40-22v23m20-23v23" stroke="#482942" stroke-width="4" fill="none"/>
+  <path d="M1116 717h60l17 13h-95Z" fill="#ae635d"/>
+  <path d="M1113 720h65m-74 6h82" stroke="#ffb06a" stroke-width="3"/>
+  <ellipse fill="url(#aura)" cx="1144" cy="680" rx="91" ry="71" opacity=".4"/>
+  <use xlink:href="#light" x="1048" y="687"/><use xlink:href="#light" x="1240" y="687"/>
+  <g class="water">
+    <ellipse fill="url(#aura)" cx="1144" cy="792" rx="111" ry="83" opacity=".66"/>
+    <path fill="#ffb474" d="M1073 740h115l-16 4 22 1-29 5h-59l-23-3 37-3zm17 15 30-3h75l-29 6-48 2zm26 12 34-4 28 3-8 3-59 1zm-17 10 41-2 54 2-69 4zm23 11 39-2-16 6zm-12 10h60l-13 3h-35zm8 18 32-3 16 4h-30zm14 12h22l-9 4Z"/>
+    <path stroke="#ffefb3" stroke-width="3" stroke-linecap="round" d="M1120 744h30m9 0h6m-46 11h38m-20 10h19m-2 11h9m-45 3h23m-9 10h15m-9 18h20"/>
+  </g>
+  <g fill="#291f4e">
+    <path d="M0 563l142 41 59 46 53 18 115 48 63 15-97 6-116 9L0 770Z"/>
+    <use xlink:href="#pine" transform="translate(178 708) scale(1.14 1.5)"/>
+    <use xlink:href="#pine" transform="translate(254 715) scale(.64 .81)"/>
+    <use xlink:href="#pine" transform="translate(329 725) scale(.67 .98)"/>
+    <use xlink:href="#pine" transform="translate(275 728) scale(.86 1.12)"/>
+    <use xlink:href="#pine" transform="translate(387 733) scale(.38 .52)"/>
+  </g>
+  <g fill="#1b193f">
+    <use xlink:href="#pine" transform="translate(75 802) scale(2.02 2.37)"/>
+    <use xlink:href="#pine" transform="translate(182 817) scale(1.28 1.35)"/>
+    <use xlink:href="#pine" transform="translate(1477 846) scale(1.48 1.57)"/>
+    <use xlink:href="#pine" transform="translate(1553 829) scale(1.92 2.55)"/>
+    <path d="M0 780q56-48 157-20l49 34 94 13 31 29 65 15-37 10-135 14L0 910Zm1600-49-89 17-80 39-55 10-42 18-49 8 68 9 112 10 135 37Z"/>
+  </g>
+  <g fill="#171539">
+    <path d="M0 849 96 834 177 871 262 874 319 898 419 919 469 951 583 978 750 1000H0Zm1600-25-70-7-92 21-45 41-93-4-60 32-109 34-97 23-129 36h695Z"/>
+    <path d="M552 920q46-49 96-18l42 21-25 7-117-2zm331 38 23-15 39 16z"/>
+    <use xlink:href="#reed" transform="translate(371 929) scale(1.6)"/>
+    <use xlink:href="#reed" transform="translate(146 879) rotate(-21) scale(1.7)"/>
+    <use xlink:href="#reed" transform="translate(417 935) scale(.86)"/>
+    <use xlink:href="#reed" transform="translate(232 889) rotate(21) scale(.74)"/>
+    <use xlink:href="#reed" transform="translate(1239 926) scale(1.12)"/>
+    <use xlink:href="#reed" transform="translate(1360 900) scale(1.39)"/>
+    <use xlink:href="#reed" transform="translate(1152 943) scale(.67)"/>
+    <use xlink:href="#reed" transform="translate(1505 839) scale(2.21)"/>
+  </g>
+  <path fill="#71558d" opacity=".62" d="M552 920q46-49 96-18l42 21-61-16-27 6 11-9-24 1zm689-14 60-31 81 5-70 4zm-902-2 80 15 50 32-59-22zm967-80 37-10 42-19 23 1-57 25z"/>
+  <g fill="#141032">
+    <use xlink:href="#reed" transform="translate(502 984) rotate(11) scale(1.07)"/>
+    <use xlink:href="#reed" transform="translate(1034 993) rotate(-13) scale(1.18)"/>
+    <use xlink:href="#reed" transform="translate(1560 988) rotate(-20) scale(3.8)"/>
+    <use xlink:href="#reed" transform="translate(101 983) scale(2.88)"/>
+  </g>
+  <path fill="url(#dusk)" d="M0 0h1600v1000H0Z"/>
+  <g class="fly">
+    <use xlink:href="#light" x="450" y="808"/>
+    <use xlink:href="#light" x="1380" y="738"/>
+    <use xlink:href="#light" x="1032" y="924"/>
+    <use xlink:href="#light" x="177" y="741"/>
+  </g>
+  <g class="fly late" opacity=".75">
+    <use xlink:href="#light" x="548" y="747"/>
+    <use xlink:href="#light" x="257" y="831"/>
+    <use xlink:href="#light" x="1344" y="782"/>
+    <use xlink:href="#light" x="719" y="891"/>
+    <use xlink:href="#light" x="949" y="674"/>
+  </g>
+</svg>

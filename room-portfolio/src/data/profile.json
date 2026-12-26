@@ -1,0 +1,183 @@
+{
+  "name": "Esrat Jahan Elora",
+  "role": "MPharm Student",
+  "highlights": [
+    "BPharm Student ’25",
+    "Summa Cum Laude",
+    "VC Honor List · 7×",
+    "Dean’s Honor List ’21",
+    "Dean’s List ’21",
+    "Chemistry Officer · Scholastica"
+  ],
+  "field": "Pharmacology & Clinical Pharmacy",
+  "intro": "I study pharmacology and clinical pharmacy at North South University. My research includes nanoparticle strategies for brain tumor treatment.",
+  "bio": "I graduated summa cum laude in pharmacy from Independent University of Bangladesh with a CGPA of 3.96/4.00. During my in-plant training at Beximco Pharmaceuticals, I gained experience in manufacturing and quality control.",
+  "objective": "I’m seeking an entry-level role where I can apply my pharmaceutical knowledge, understanding of good manufacturing practices (GMP), analytical skills and commitment to ethical practice to support quality healthcare.",
+  "location": "Tongi, Gazipur",
+  "email": "elora1825@gmail.com",
+  "phone": "01521567926",
+  "linkedin": "https://www.linkedin.com/in/elora25/",
+  "experience": [
+    {
+      "place": "Scholastica Senior Campus Uttara",
+      "role": "Officer (Chemistry Dept)",
+      "when": "5 months"
+    },
+    {
+      "place": "Beximco Pharmaceuticals Ltd.",
+      "role": "In-Plant Training",
+      "when": "August 2025",
+      "location": "Tongi, Gazipur",
+      "details": [
+        "Gained hands-on experience in pharmaceutical production and product handling under GMP guidelines.",
+        "Assisted with quality control and product analysis, including basic analytical tests and regulatory compliance.",
+        "Observed quality assurance practices for documentation, deviation handling, product safety and consistency."
+      ]
+    },
+    {
+      "place": "IUB Plasma Plus Lab",
+      "role": "High-performance liquid chromatography (HPLC)",
+      "when": "October 2024"
+    }
+  ],
+  "education": [
+    {
+      "place": "North South University",
+      "role": "Master of Pharmacy in Pharmacology & Clinical Pharmacy",
+      "when": "Spring 2026 – Present",
+      "location": "Bashundara R/A, Dhaka"
+    },
+    {
+      "place": "Independent University of Bangladesh",
+      "role": "Bachelor of Pharmacy",
+      "when": "Autumn 2021 – Spring 2025",
+      "location": "Bashundara R/A, Dhaka",
+      "note": "Summa cum laude · CGPA 3.96/4.00"
+    },
+    {
+      "place": "Uttara High School & College",
+      "role": "Higher Secondary Certificate",
+      "when": "2019",
+      "location": "Uttara, Dhaka",
+      "note": "GPA 4.42"
+    },
+    {
+      "place": "Uttara High School & College",
+      "role": "Secondary School Certificate",
+      "when": "2017",
+      "location": "Uttara, Dhaka",
+      "note": "GPA 5.00"
+    }
+  ],
+  "skills": [
+    {
+      "title": "Technical skills",
+      "items": [
+        "Quality control & quality assurance",
+        "Pharmaceutical knowledge",
+        "Laboratory & analytical skills"
+      ]
+    },
+    {
+      "title": "Soft skills",
+      "items": [
+        "Adaptability & learning",
+        "Attention to detail",
+        "Time management"
+      ]
+    },
+    {
+      "title": "Document creation",
+      "items": [
+        "Microsoft Office Suite",
+        "Google Workspace"
+      ]
+    },
+    {
+      "title": "Languages",
+      "items": [
+        "Bangla",
+        "English"
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "name": "Natural Bioactives and Microbiome Based Precision Therapeutics for Cancer, Chronic, and neurodegenerative diseases",
+      "journal": "Journal of Primeasia",
+      "year": "2025",
+      "authorship": "Second author",
+      "doi": "10.25163/primeasia.6110264"
+    },
+    {
+      "name": "The Public Health Burden of Chronic Kidney Disease-Associated Hepatocellular Carcinoma",
+      "journal": "Clinical Epidemiology and Public Health",
+      "year": "2025",
+      "authorship": "Fourth author",
+      "doi": "10.25163/health.3110236"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Emerging Nanoparticle Strategies in Brain Tumor Treatment: Enhancing Efficacy and Overcoming Barriers",
+      "label": "Brain tumor treatment",
+      "when": "Ongoing",
+      "alt": "Illustration of a brain surrounded by nanoparticles"
+    },
+    {
+      "name": "Survey on Zarda",
+      "label": "Survey on Zarda",
+      "when": "November 2024",
+      "note": "Supervised by Dr. Jakir Ahmed Chowdhury, Chairman, University of Dhaka.",
+      "alt": "Illustration of a survey form and pencil"
+    }
+  ],
+  "honors": [
+    {
+      "place": "Summa cum laude",
+      "when": "2025",
+      "role": "Highest academic distinction awarded for academic excellence.",
+      "note": "CGPA 3.96/4.00"
+    },
+    {
+      "place": "Vice Chancellor Honor List",
+      "when": "7 times",
+      "role": "In recognition of consistent academic excellence and dedication to scholarly pursuits."
+    },
+    {
+      "place": "Dean’s Honor List",
+      "when": "Autumn 2021",
+      "role": "In recognition of outstanding scholastic performance."
+    },
+    {
+      "place": "Dean’s List",
+      "when": "Summer 2021",
+      "role": "Received the Dean’s List Award for Academic Excellence."
+    }
+  ],
+  "activities": [
+    {
+      "place": "Pharma Olympiad, SEU Pharma Fest 2025",
+      "role": "Second runner-up",
+      "when": "September 2025"
+    },
+    {
+      "place": "IEEE CUET Student Branch",
+      "role": "Finalist, 3 Minute Thesis (3MT) Competition",
+      "when": "July 2025",
+      "note": "Represented my team with a presentation in the final round."
+    },
+    {
+      "place": "Shin-Etsu Chemical Tylose India Pvt. Ltd.",
+      "role": "Webinar",
+      "when": "July 2021"
+    }
+  ],
+  "certifications": [
+    {
+      "place": "IEEE CUET Student Branch",
+      "role": "3 Minute Thesis (3MT) Certificate",
+      "when": "July 2025"
+    }
+  ]
+}
