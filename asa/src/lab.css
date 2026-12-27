@@ -1,0 +1,233 @@
+.lab-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  --lab-rule: 1px solid rgb(202 234 245 / 15%);
+}
+
+.lab-demo .lab-A { color: var(--amber); }
+.lab-demo .lab-B { color: var(--cyan); }
+
+.lab-board {
+  position: relative;
+  flex: 1.7 1 425px;
+  min-width: 0;
+  background: #0a1216;
+  border: var(--lab-rule);
+  border-radius: 16px;
+  container-type: inline-size;
+}
+
+.lab-demo button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 7px;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  font: inherit;
+  transition: color .15s, background-color .15s, border-color .15s;
+}
+
+.lab-demo button:hover:enabled {
+  color: #fff;
+  background-color: rgb(255 255 255 / 6%);
+}
+
+.lab-demo button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.lab-demo button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.lab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 16px 16px 0 0;
+  background-color: rgb(255 255 255 / 2%);
+  border-bottom: var(--lab-rule);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.lab-tools button[aria-pressed] {
+  padding: 0 12px;
+}
+
+.lab-tools button[aria-pressed="true"] {
+  border: var(--lab-rule);
+  color: #fff;
+  background: rgb(224 240 253 / 7%);
+}
+
+.lab-tools .lab-undo { margin-left: auto; }
+
+.lab-mark {
+  display: inline-block;
+  width: .65em;
+  height: .65em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lab-mark.lab-B,
+.lab-B .lab-mark { border-radius: 15%; }
+
+.lab-demo .lab-plot,
+.lab-demo .lab-plot:hover:enabled {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  border: 0;
+  border-radius: 0 0 16px 16px;
+  cursor: crosshair;
+  background:
+    radial-gradient(ellipse at 20% 60%, rgb(255 170 84 / 6%), transparent 60%),
+    radial-gradient(ellipse at 85% 35%, rgb(85 222 234 / 7%), transparent 60%);
+}
+
+.lab-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lab-field { opacity: .42; }
+
+.lab-description {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lab-help {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  padding: 6px 8px;
+  color: #fff;
+  background: #131f25;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lab-plot:focus-visible + .lab-help {
+  opacity: 1;
+  z-index: 1;
+}
+
+.lab-info {
+  flex: 1 1 266px;
+  min-width: 0;
+}
+
+.lab-info h3 {
+  margin: 0;
+  letter-spacing: -.04em;
+  font-size: clamp(24px, 2.25vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lab-info p {
+  margin: 14px 0 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.lab-options,
+.lab-vote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.lab-options > span { margin-right: auto; }
+.lab-options button {
+  border: var(--lab-rule);
+  font-family: var(--mono);
+}
+
+.lab-options button[aria-pressed="true"] {
+  color: var(--amber);
+  border-color: var(--amber);
+  background-color: rgb(255 170 84 / 9%);
+}
+
+.lab-result {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: var(--lab-rule);
+}
+
+.lab-caption,
+.lab-vote > span {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+
+.lab-caption {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.lab-vote {
+  justify-content: space-between;
+  margin: 8px 0 14px;
+}
+
+.lab-vote strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.lab-tally { display: flex; gap: 4px; }
+.lab-tally span {
+  flex: 1;
+  height: 5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+@container (max-width: 390px) {
+  .lab-tools { padding: 6px; gap: 1px; font-size: 12px; }
+  .lab-tools button { gap: 5px; min-width: 34px; }
+  .lab-tools button[aria-pressed] { padding: 0 6px; }
+  .lab-field { stroke-width: .52; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-demo button { transition: none; }
+}
