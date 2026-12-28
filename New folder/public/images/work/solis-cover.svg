@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" fill="none">
+  <rect width="1200" height="700" fill="#fffefa"/>
+  <!-- Soft studio grid -->
+  <g stroke="#ecebe4" stroke-width="1">
+    <line x1="0" y1="350" x2="1200" y2="350"/>
+    <line x1="600" y1="0" x2="600" y2="700"/>
+  </g>
+  <!-- Fanned tactile cards -->
+  <!-- Black stealth card -->
+  <g transform="translate(520 385) rotate(-14)">
+    <rect x="-215" y="-135" width="430" height="270" rx="28" fill="#111111" stroke="#000" stroke-width="2.5"/>
+    <rect x="-176" y="-82" width="54" height="40" rx="8" fill="#fff5b5" stroke="#000" stroke-width="1.5"/>
+    <circle cx="152" cy="78" r="24" fill="#ff7e4d"/>
+    <circle cx="126" cy="78" r="24" fill="#cae5f0" opacity="0.88"/>
+    <text x="-176" y="88" fill="#fffefa" font-family="monospace" font-size="14" letter-spacing="4">SOLIS // 03</text>
+  </g>
+  <!-- Butter yellow card -->
+  <g transform="translate(615 352) rotate(-2)">
+    <rect x="-215" y="-135" width="430" height="270" rx="28" fill="#fff5b5" stroke="#000" stroke-width="2.5"/>
+    <rect x="-176" y="-82" width="54" height="40" rx="8" fill="#fffefa" stroke="#000" stroke-width="1.5"/>
+    <text x="-176" y="88" fill="#000" font-family="monospace" font-size="14" letter-spacing="4">SOLIS // 02</text>
+    <text x="176" y="-56" text-anchor="end" fill="#000" font-family="monospace" font-size="22" font-weight="700">SENT</text>
+  </g>
+  <!-- Coral card -->
+  <g transform="translate(690 385) rotate(11)">
+    <rect x="-215" y="-135" width="430" height="270" rx="28" fill="#ff7e4d" stroke="#000" stroke-width="2.5"/>
+    <rect x="-176" y="-82" width="54" height="40" rx="8" fill="#000"/>
+    <circle cx="152" cy="74" r="24" fill="#fffefa" stroke="#000" stroke-width="2"/>
+    <path d="M140 74 H164 M152 62 V86" stroke="#000" stroke-width="2.5"/>
+    <text x="-176" y="88" fill="#000" font-family="monospace" font-size="14" letter-spacing="4">SOLIS // 01</text>
+  </g>
+  <!-- Die-cut starburst sticker -->
+  <g transform="translate(260 515) rotate(-18)">
+    <polygon points="0,-54 14,-18 52,-20 22,6 34,44 0,22 -34,44 -22,6 -52,-20 -14,-18" fill="#cae5f0" stroke="#000" stroke-width="2"/>
+    <text x="0" y="6" text-anchor="middle" fill="#000" font-family="monospace" font-size="10" font-weight="700">PAY</text>
+  </g>
+</svg>

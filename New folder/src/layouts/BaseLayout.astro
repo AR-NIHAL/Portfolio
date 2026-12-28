@@ -1,0 +1,126 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/martian-mono';
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE.name} — ${SITE.tagline}`,
+  description = SITE.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <!-- Sticker-pile loader (session-once, skipped on reduced motion) -->
+    <div class="loader" data-loader aria-hidden="true">
+      <canvas class="loader-pile" data-loader-pile></canvas>
+    </div>
+
+    <!-- Subtle analog ink-bleed SVG filters -->
+    <svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="ink-bleed" x="-4%" y="-12%" width="108%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="7" result="grain" />
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.7" xChannelSelector="R" yChannelSelector="G" result="rough" />
+          <feGaussianBlur in="rough" stdDeviation="0.65" result="soft" />
+          <feComponentTransfer in="soft" result="halo">
+            <feFuncA type="linear" slope="0.34" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="halo" />
+            <feMergeNode in="rough" />
+          </feMerge>
+        </filter>
+        <filter id="ink-bleed-marked" x="-4%" y="-12%" width="108%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="7" result="grain" />
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.7" xChannelSelector="R" yChannelSelector="G" result="rough" />
+          <feColorMatrix
+            in="rough"
+            type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.2126 -0.7152 -0.0722 1 0"
+            result="ink"
+          />
+          <feGaussianBlur in="ink" stdDeviation="0.65" result="soft" />
+          <feComponentTransfer in="soft" result="halo">
+            <feFuncA type="linear" slope="0.34" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode in="rough" />
+            <feMergeNode in="halo" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <slot />
+
+    <script>
+      import { bindSoundToggle } from '../scripts/sound';
+      import {
+        initAnimatedFavicon,
+        initFolderFoley,
+        initGrabTags,
+        initPaintReveals,
+        initScramble,
+        initTypewriter,
+        initVisitCounter,
+        initWorkCardFlick,
+      } from '../scripts/effects';
+      import { initFoldables } from '../scripts/fold';
+      import { initLoader } from '../scripts/loader';
+      import { initThreeGlobe } from '../scripts/three-globe';
+      import { initThreeArchiveLabs } from '../scripts/three-archive';
+
+      function boot() {
+        bindSoundToggle();
+        initAnimatedFavicon();
+        initScramble();
+        initTypewriter();
+        initPaintReveals();
+        initGrabTags();
+        initVisitCounter();
+        initFolderFoley();
+        initFoldables();
+        initWorkCardFlick();
+        initThreeGlobe();
+        initThreeArchiveLabs();
+      }
+
+      // Mark navigation style so View Transitions animate folder rises vs tab switches
+      document.addEventListener('astro:before-preparation', (e) => {
+        const from = window.location.pathname;
+        const to = new URL((e as unknown as { to: URL }).to).pathname;
+        const root = document.documentElement;
+        if (from === '/' || to === '/') {
+          root.dataset.swap = 'folder';
+        } else {
+          root.dataset.swap = 'tabs';
+        }
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        bindSoundToggle();
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        initLoader();
+        boot();
+      });
+    </script>
+  </body>
+</html>

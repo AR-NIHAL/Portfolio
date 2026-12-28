@@ -1,0 +1,413 @@
+---
+import { SITE } from '../data/site';
+
+const bars = [
+  [0, 0.7], [1.4, 0.4], [2.5, 1.1], [4.2, 2.8], [7.4, 2.1],
+  [10.2, 0.7], [11.6, 1.4], [13.8, 4.2], [18.4, 1.4], [20.1, 0.7],
+  [21.9, 2.8], [25.4, 2.1], [28.2, 0.4], [29.8, 0.6], [31.1, 1.7],
+];
+---
+
+<div class="receipt-frame">
+  <div
+    class="receipt is-feed-in"
+    data-receipt
+    data-tilt="-9"
+    data-grab-label="Fold corner"
+    style="--tilt: -9deg;"
+  >
+    <div class="paper" data-receipt-paper>
+      <span class="rule" style="--top: 80;" aria-hidden="true"></span>
+      <span class="rule" style="--top: 229;" aria-hidden="true"></span>
+
+      <div class="head">
+        <div class="barcode" aria-hidden="true">
+          {bars.map(([left, width]) => (
+            <i style={`--left:${left};--width:${width};`}></i>
+          ))}
+          <span>{SITE.receipt.barcodeDigits}</span>
+        </div>
+        <p class="thanks">
+          {SITE.receipt.thanks.split('\n').map((line, i) => (
+            <>{i > 0 && <br />}{line}</>
+          ))}
+        </p>
+        <div class="meta">
+          <p class="centred">Reference No: <span data-receipt-ref>#M618395</span></p>
+          <p class="centred" data-receipt-date>Dec 27, 2026 - 10:57PM</p>
+        </div>
+      </div>
+
+      <div class="body">
+        <p class="title">{SITE.receipt.title}</p>
+        <ul class="lines">
+          {SITE.receipt.lines.map((row) => (
+            <li class="row">
+              <span>{row.label}</span>
+              <span>{row.value}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="divider" aria-hidden="true">--------------------------------</p>
+        <ul class="totals">
+          {SITE.receipt.totals.map((row) => (
+            <li class="row">
+              <span>{row.label}</span>
+              <span>{row.value}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="note">{SITE.receipt.footnote}</p>
+      </div>
+
+      <div class="foot">
+        <p class="foot-row">
+          <span>{SITE.receipt.metaLeft}</span>
+          <span>{SITE.receipt.metaRight}</span>
+        </p>
+        <div class="foot-emblem" aria-hidden="true">
+          <svg viewBox="0 0 94 12" fill="none">
+            <ellipse cx="14" cy="6" rx="11" ry="4.8" stroke="#000" stroke-width="0.9" />
+            <path d="M3 6H25M14 1.2V10.8" stroke="#000" stroke-width="0.8" />
+            <ellipse cx="47" cy="6" rx="11" ry="4.8" fill="#000" />
+            <ellipse cx="80" cy="6" rx="11" ry="4.8" stroke="#000" stroke-width="0.9" />
+            <path d="M69 6H91M80 1.2V10.8" stroke="#000" stroke-width="0.8" />
+          </svg>
+        </div>
+        <p class="foot-tags">
+          {SITE.receipt.footerTags.map((t) => (
+            <span>{t}</span>
+          ))}
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="corner corner-tl" data-receipt-corner="tl" aria-label="Fold top-left corner" hidden></button>
+    <button type="button" class="corner corner-tr" data-receipt-corner="tr" aria-label="Fold top-right corner" hidden></button>
+    <button type="button" class="corner corner-br" data-receipt-corner="br" aria-label="Fold bottom-right corner" hidden></button>
+    <button type="button" class="corner corner-bl" data-receipt-corner="bl" aria-label="Fold bottom-left corner" hidden></button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const refEl = document.querySelector<HTMLElement>('[data-receipt-ref]');
+    const dateEl = document.querySelector<HTMLElement>('[data-receipt-date]');
+    if (refEl) {
+      const code = Math.floor(100000 + Math.random() * 899999);
+      refEl.textContent = `#M${code}`;
+    }
+    if (dateEl) {
+      const now = new Date();
+      dateEl.textContent = now.toLocaleString('en-US', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+  });
+</script>
+
+<style>
+  .receipt-frame {
+    left: 0;
+    top: calc(187 * var(--py));
+    width: calc(600 * var(--px));
+    height: calc(520 * var(--py));
+    pointer-events: none;
+    position: absolute;
+    --u: calc(var(--px) * 1.48);
+  }
+
+  .receipt {
+    left: calc(305 * var(--px));
+    top: calc(260 * var(--py));
+    width: calc(129.4 * var(--u));
+    height: calc(295.2 * var(--u));
+    translate: -50% -50%;
+    rotate: var(--tilt);
+    pointer-events: auto;
+    position: absolute;
+    --receipt-paper: var(--pastel-pink);
+    filter: drop-shadow(0 calc(10 * var(--px)) calc(18 * var(--px)) rgba(0, 0, 0, 0.08));
+  }
+
+  .receipt.is-feed-in {
+    animation: receipt-print 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes receipt-print {
+    from {
+      transform: translateY(-28%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .receipt.is-foldable {
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .receipt.is-dragging {
+    cursor: grabbing;
+  }
+
+  .paper,
+  .receipt :global(.fold-paper) {
+    background: var(--receipt-paper);
+    color: var(--pure-black);
+    font-family: var(--font-mono);
+    user-select: none;
+    font-weight: 400;
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 0 0 max(0.7px, calc(0.35 * var(--u))) var(--pure-black);
+  }
+
+  .receipt.is-foldable .paper {
+    opacity: 0;
+  }
+
+  .receipt :global(.fold-piece),
+  .receipt :global(.fold-cut) {
+    transform-origin: 0 0;
+    position: absolute;
+    inset: 0;
+  }
+
+  .receipt :global(.fold-back) {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 max(0.6px, calc(0.3 * var(--u))) var(--pure-black);
+  }
+
+  .receipt :global(.fold-edge),
+  .receipt :global(.fold-shade) {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .receipt p {
+    margin: 0;
+  }
+
+  .rule {
+    left: calc(5.5 * var(--u));
+    top: calc(var(--top) * var(--u));
+    width: calc(118.4 * var(--u));
+    height: max(0.6px, calc(0.45 * var(--u)));
+    background: repeating-linear-gradient(
+      90deg,
+      #111 0 calc(3.1 * var(--u)),
+      transparent 0 calc(4.2 * var(--u))
+    );
+    position: absolute;
+  }
+
+  .head {
+    left: calc(16 * var(--u));
+    top: calc(12 * var(--u));
+    width: calc(97 * var(--u));
+    align-items: center;
+    gap: calc(6.5 * var(--u));
+    flex-direction: column;
+    display: flex;
+    position: absolute;
+  }
+
+  .barcode {
+    width: calc(32.8 * var(--u));
+    height: calc(10.5 * var(--u));
+    position: relative;
+  }
+
+  .barcode i {
+    top: 0;
+    left: calc(var(--left) * var(--u));
+    width: calc(var(--width) * var(--u));
+    height: calc(6 * var(--u));
+    background: var(--pure-black);
+    position: absolute;
+  }
+
+  .barcode span {
+    left: 0;
+    right: 0;
+    text-align: center;
+    top: calc(6.6 * var(--u));
+    font-size: calc(2.5 * var(--u));
+    line-height: 1.3;
+    white-space: nowrap;
+    position: absolute;
+  }
+
+  .thanks {
+    font-size: calc(7.4 * var(--u));
+    letter-spacing: var(--tracking-tight);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .meta {
+    gap: calc(2 * var(--u));
+    font-size: calc(4.1 * var(--u));
+    letter-spacing: var(--tracking-tight);
+    white-space: nowrap;
+    flex-direction: column;
+    line-height: 1.45;
+    display: flex;
+  }
+
+  .centred {
+    text-align: center;
+  }
+
+  .body {
+    left: calc(11 * var(--u));
+    top: calc(86 * var(--u));
+    width: calc(107 * var(--u));
+    height: calc(138 * var(--u));
+    justify-content: center;
+    gap: calc(3.2 * var(--u));
+    font-size: calc(4.2 * var(--u));
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    flex-direction: column;
+    line-height: 1.35;
+    display: flex;
+    position: absolute;
+  }
+
+  .body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: calc(1.4 * var(--u));
+  }
+
+  .body .row {
+    justify-content: space-between;
+    align-items: baseline;
+    gap: calc(3 * var(--u));
+    display: flex;
+  }
+
+  .body .row span:last-child {
+    text-align: right;
+  }
+
+  .body .divider {
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0.6;
+    line-height: 1;
+  }
+
+  .body .title {
+    font-size: calc(7.2 * var(--u));
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: calc(2 * var(--u));
+  }
+
+  .body .totals {
+    font-size: calc(4.5 * var(--u));
+  }
+
+  .body .note {
+    text-align: center;
+    margin-top: calc(2.5 * var(--u));
+    font-size: calc(3.8 * var(--u));
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .foot {
+    position: absolute;
+    left: calc(11 * var(--u));
+    right: calc(11 * var(--u));
+    top: calc(238 * var(--u));
+    bottom: calc(10 * var(--u));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: calc(3.15 * var(--u));
+    letter-spacing: -0.02em;
+  }
+
+  .foot-row,
+  .foot-tags {
+    display: flex;
+    justify-content: space-between;
+    white-space: nowrap;
+  }
+
+  .foot-emblem svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .corner {
+    pointer-events: auto;
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
+    z-index: 100;
+    cursor: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    translate: -50% -50%;
+  }
+
+  .corner:focus-visible {
+    outline: calc(1.5 * var(--u)) solid var(--coral-orange);
+    background: rgba(255, 245, 181, 0.7);
+  }
+
+  .corner[hidden] {
+    display: none;
+  }
+
+  .corner-tl { top: 0; left: 0; }
+  .corner-tr { top: 0; left: 100%; }
+  .corner-br { top: 100%; left: 100%; }
+  .corner-bl { top: 100%; left: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .receipt.is-feed-in {
+      animation: none;
+    }
+  }
+
+  @media (width <= 767px) {
+    .receipt-frame {
+      width: 100%;
+      height: calc(490 * var(--px));
+      margin-top: calc(12 * var(--px));
+      position: relative;
+      top: auto;
+      left: auto;
+      order: 10;
+      --u: calc(var(--px) * 1.48);
+    }
+    .receipt {
+      left: 50%;
+      top: 50%;
+    }
+  }
+</style>

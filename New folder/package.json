@@ -1,0 +1,23 @@
+{
+  "name": "tactile-folder-portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@fontsource-variable/martian-mono": "^5.2.5",
+    "astro": "^5.7.10",
+    "motion": "^12.12.1",
+    "three": "^0.176.0",
+    "typescript": "^5.8.3"
+  },
+  "devDependencies": {
+    "@types/three": "^0.176.0"
+  }
+}

@@ -1,0 +1,279 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+import Receipt from '../components/Receipt.astro';
+import { SITE } from '../data/site';
+---
+
+<SectionLayout title="Contact" section="contact">
+  <h1 class="visually-hidden">Contact</h1>
+  <div class="canvas">
+    <span class="grid-line h" style="--at:99.69" aria-hidden="true"></span>
+    <span class="grid-line h" style="--at:150.94" aria-hidden="true"></span>
+    <span class="grid-line h" style="--at:616.55" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:80.5" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:587.67" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:624.57" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:1200.33" aria-hidden="true"></span>
+
+    <h2 class="lets-talk type-display">
+      <span aria-label={SITE.contact.heading} data-scramble>{SITE.contact.heading}</span>
+      <svg class="heading-brush" viewBox="0 0 320 14" preserveAspectRatio="none" data-paint-in aria-hidden="true">
+        <path d="M2 10 Q80 4 170 9 T318 6" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none" />
+      </svg>
+    </h2>
+
+    <!-- Registration emblem top-right -->
+    <svg class="reg-mark" viewBox="0 0 90 36" fill="none" aria-hidden="true">
+      <ellipse cx="22" cy="18" rx="16" ry="11" stroke="#000" stroke-width="1" />
+      <ellipse cx="46" cy="18" rx="16" ry="11" stroke="#000" stroke-width="1" />
+      <ellipse cx="70" cy="18" rx="16" ry="11" stroke="#000" stroke-width="1" />
+      <text x="22" y="22" text-anchor="middle" fill="#000" font-family="monospace" font-size="11" font-weight="700">H</text>
+      <text x="46" y="22" text-anchor="middle" fill="#000" font-family="monospace" font-size="11" font-weight="700">W</text>
+      <text x="70" y="22" text-anchor="middle" fill="#000" font-family="monospace" font-size="8">c</text>
+    </svg>
+
+    <Receipt />
+
+    <p class="note note-1 type-body-2">
+      {SITE.contact.note1Parts.map((p) =>
+        p.redact ? <span class="redact" aria-hidden="true"></span> : p.text
+      )}
+    </p>
+
+    <p class="note note-2 type-body-2">
+      {SITE.contact.note2Parts.map((p) =>
+        p.redact ? <span class="redact" aria-hidden="true"></span> : p.text
+      )}
+    </p>
+
+    <span class="rule" aria-hidden="true"></span>
+
+    <div class="connect">
+      <p class="connect-title type-title">Connect</p>
+      <ul class="links type-cta">
+        <li>
+          <a
+            class="hl"
+            href={`mailto:${SITE.email}`}
+            data-copy-email={SITE.email}
+            data-cursor-tag="Click to copy"
+          >
+            {SITE.email}
+          </a>
+        </li>
+        {SITE.socials.map((s) => (
+          <li>
+            <a class="hl" href={s.href} target="_blank" rel="noreferrer">{s.label}</a>
+          </li>
+        ))}
+      </ul>
+      <span class="copied-toast type-meta" data-copied-toast aria-live="polite">Copied to clipboard ✓</span>
+    </div>
+  </div>
+</SectionLayout>
+
+<script>
+  import { playPop } from '../scripts/sound';
+
+  function initCopyEmail() {
+    const link = document.querySelector<HTMLAnchorElement>('[data-copy-email]');
+    const toast = document.querySelector<HTMLElement>('[data-copied-toast]');
+    if (!link || link.dataset.copyInit === '1') return;
+    link.dataset.copyInit = '1';
+    link.addEventListener('click', (e) => {
+      const email = link.dataset.copyEmail || '';
+      if (navigator.clipboard && email) {
+        e.preventDefault();
+        navigator.clipboard.writeText(email).then(() => {
+          playPop();
+          if (toast) {
+            toast.classList.add('is-shown');
+            window.setTimeout(() => toast.classList.remove('is-shown'), 1800);
+          }
+        }).catch(() => {
+          window.location.href = link.href;
+        });
+      }
+    });
+  }
+
+  document.addEventListener('astro:page-load', initCopyEmail);
+</script>
+
+<style>
+  .canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  .grid-line {
+    background: var(--guide-line);
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .grid-line.h {
+    left: 0;
+    right: 0;
+    top: calc(var(--at) * var(--py));
+    height: 1px;
+  }
+
+  .grid-line.v {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--at) * var(--px));
+    width: 1px;
+  }
+
+  .lets-talk {
+    left: calc(80.5 * var(--px));
+    top: calc(92 * var(--py));
+    white-space: nowrap;
+    position: absolute;
+  }
+
+  .reg-mark {
+    position: absolute;
+    right: calc(80 * var(--px));
+    top: calc(114 * var(--py));
+    width: calc(92 * var(--px));
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .note {
+    text-align: justify;
+    hyphens: auto;
+    margin: 0;
+    position: absolute;
+    line-height: 1.65;
+  }
+
+  .redact {
+    width: calc(54 * var(--px));
+    height: calc(8 * var(--px));
+    vertical-align: middle;
+    background: var(--pure-black);
+    border-radius: 2px;
+    display: inline-block;
+    rotate: -1deg;
+  }
+
+  .note-1 {
+    left: calc(624.57 * var(--px));
+    top: calc(204 * var(--py));
+    width: calc(230 * var(--px));
+  }
+
+  .note-2 {
+    left: calc(796 * var(--px));
+    top: calc(338 * var(--py));
+    width: calc(404 * var(--px));
+  }
+
+  .rule {
+    left: calc(624.57 * var(--px));
+    top: calc(494 * var(--py));
+    width: calc(268 * var(--px));
+    border-top: 1px solid var(--pure-black);
+    position: absolute;
+  }
+
+  .connect {
+    left: calc(624.57 * var(--px));
+    top: calc(534 * var(--py));
+    width: calc(560 * var(--px));
+    gap: calc(22 * var(--px));
+    flex-direction: column;
+    display: flex;
+    position: absolute;
+  }
+
+  .links {
+    gap: calc(34 * var(--px));
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .links a {
+    text-decoration: none;
+    text-transform: none;
+  }
+
+  .links a:focus-visible {
+    outline: 2px solid var(--pure-black);
+    outline-offset: calc(4 * var(--px));
+  }
+
+  .copied-toast {
+    display: inline-block;
+    width: max-content;
+    background: var(--butter-yellow);
+    border: 1px solid #000;
+    padding: calc(4 * var(--px)) calc(10 * var(--px));
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  .copied-toast.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (width <= 767px) {
+    .canvas {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: calc(28 * var(--px)) calc(18 * var(--px)) calc(64 * var(--px));
+    }
+    .grid-line,
+    .reg-mark {
+      display: none;
+    }
+    .lets-talk,
+    .note,
+    .rule,
+    .connect {
+      width: auto;
+      position: relative;
+      top: auto;
+      left: auto;
+    }
+    .lets-talk {
+      font-size: calc(36 * var(--px));
+      margin-bottom: calc(18 * var(--px));
+      order: 1;
+    }
+    .note {
+      margin-top: calc(14 * var(--px));
+      font-size: max(10px, calc(10 * var(--px)));
+      text-align: left;
+      order: 2;
+    }
+    .rule {
+      width: calc(80 * var(--px));
+      margin-top: calc(24 * var(--px));
+      order: 20;
+    }
+    .connect {
+      margin-top: calc(20 * var(--px));
+      order: 21;
+    }
+    .links {
+      gap: calc(16 * var(--px));
+      font-size: max(13px, calc(13 * var(--px)));
+    }
+    .links li:first-child {
+      flex-basis: 100%;
+    }
+  }
+</style>

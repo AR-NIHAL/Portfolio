@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" fill="none">
+  <defs>
+    <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.7" fill="#ffffff" opacity="0.14"/>
+      <circle cx="4.5" cy="4" r="0.5" fill="#000000" opacity="0.18"/>
+    </pattern>
+  </defs>
+  <!-- Dark monochrome analog film background -->
+  <rect width="400" height="500" fill="#181818"/>
+  <ellipse cx="200" cy="210" rx="180" ry="200" fill="#2c2c2c" opacity="0.5"/>
+  <!-- Stylized shoulders / dark jacket -->
+  <path d="M24 500 C32 375 110 342 200 342 C290 342 368 375 376 500 Z" fill="#0e0e0e" stroke="#3c3c3c" stroke-width="2"/>
+  <path d="M150 348 L200 416 L250 348" fill="#e5e5e5"/>
+  <path d="M168 352 L200 398 L232 352 Z" fill="#1f1f1f"/>
+  <!-- Neck -->
+  <rect x="166" y="294" width="68" height="66" rx="18" fill="#c7c7c7"/>
+  <!-- Head silhouette -->
+  <ellipse cx="200" cy="212" rx="90" ry="108" fill="#ededed"/>
+  <!-- Subtle shadow plane for sculptural B&W feel -->
+  <path d="M200 104 C250 104 290 152 290 212 C290 272 250 320 200 320 C222 280 226 164 200 104 Z" fill="#d4d4d4" opacity="0.55"/>
+  <!-- Ears -->
+  <ellipse cx="109" cy="222" rx="14" ry="24" fill="#dcdcdc"/>
+  <ellipse cx="291" cy="222" rx="14" ry="24" fill="#c8c8c8"/>
+  <!-- Crisp curly studio hair -->
+  <path d="M104 210 C96 128 134 78 202 80 C268 82 308 130 296 212 C288 164 260 132 212 132 C164 132 126 154 104 210 Z" fill="#121212"/>
+  <circle cx="145" cy="112" r="24" fill="#121212"/>
+  <circle cx="188" cy="96" r="28" fill="#121212"/>
+  <circle cx="236" cy="102" r="26" fill="#121212"/>
+  <circle cx="268" cy="128" r="22" fill="#121212"/>
+  <!-- Wireframe round glasses -->
+  <circle cx="164" cy="218" r="29" fill="none" stroke="#111" stroke-width="4.5"/>
+  <circle cx="236" cy="218" r="29" fill="none" stroke="#111" stroke-width="4.5"/>
+  <path d="M193 216 Q200 210 207 216" stroke="#111" stroke-width="4"/>
+  <line x1="112" y1="214" x2="135" y2="216" stroke="#111" stroke-width="3.5"/>
+  <line x1="265" y1="216" x2="288" y2="214" stroke="#111" stroke-width="3.5"/>
+  <!-- Eyes -->
+  <circle cx="164" cy="218" r="6" fill="#111"/>
+  <circle cx="236" cy="218" r="6" fill="#111"/>
+  <circle cx="166" cy="216" r="1.8" fill="#fff"/>
+  <circle cx="238" cy="216" r="1.8" fill="#fff"/>
+  <!-- Warm smile & nose -->
+  <path d="M200 218 L194 248 Q200 254 208 248" stroke="#666" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M174 274 Q200 296 226 274" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <!-- Film scratches & grain overlay -->
+  <rect width="400" height="500" fill="url(#grain)"/>
+  <line x1="68" y1="0" x2="62" y2="500" stroke="#fff" stroke-width="0.8" opacity="0.24"/>
+  <line x1="336" y1="30" x2="342" y2="410" stroke="#fff" stroke-width="0.6" opacity="0.16"/>
+  <path d="M40 392 L352 380" stroke="#fff" stroke-width="1" opacity="0.18"/>
+  <circle cx="310" cy="118" r="1.8" fill="#fff" opacity="0.5"/>
+  <circle cx="94" cy="296" r="1.4" fill="#fff" opacity="0.45"/>
+</svg>

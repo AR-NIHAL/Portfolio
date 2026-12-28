@@ -1,0 +1,358 @@
+---
+import SectionLayout from '../layouts/SectionLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<SectionLayout title="About" section="about">
+  <h1 class="visually-hidden">About</h1>
+  <div class="canvas">
+    <span class="grid-line h" style="--at:99.69" aria-hidden="true"></span>
+    <span class="grid-line h" style="--at:150.94" aria-hidden="true"></span>
+    <span class="grid-line h" style="--at:616.55" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:80.5" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:587.67" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:624.57" aria-hidden="true"></span>
+    <span class="grid-line v" style="--at:1200.33" aria-hidden="true"></span>
+
+    <!-- Taped torn-paper portrait collage -->
+    <div class="collage" aria-hidden="true">
+      <div class="backing-sheet">
+        <div class="tape-top"></div>
+        <span class="backing-hand">Kyoto Studio — 2027</span>
+        <div class="portrait-frame">
+          <img src="/images/about/portrait.svg" alt="" />
+        </div>
+        <!-- Paperclip resting on right edge -->
+        <svg class="paperclip" viewBox="0 0 70 60" fill="none">
+          <path
+            d="M18 46 L48 16 C55 9 65 19 58 26 L26 58 C17 67 3 53 12 44 L42 14 C47 9 53 15 48 20 L24 44"
+            stroke="#111"
+            stroke-width="3.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M18 46 L48 16 C55 9 65 19 58 26 L26 58 C17 67 3 53 12 44 L42 14 C47 9 53 15 48 20 L24 44"
+            stroke="#d4d4d8"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+        <!-- Pixel ring sticker bottom-left -->
+        <svg class="pixel-ring" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="14" fill="#cae5f0" stroke="#000" stroke-width="4" stroke-dasharray="4 3" />
+          <circle cx="20" cy="20" r="7" fill="#fffefa" stroke="#000" stroke-width="2" />
+        </svg>
+        <!-- Yellow graphic stamp bottom-right -->
+        <div class="yellow-stamp">
+          <span>図</span>
+        </div>
+        <!-- Hand-drawn purple scribble -->
+        <svg class="scribble" viewBox="0 0 110 26" fill="none">
+          <path
+            d="M4 20 L12 6 L20 20 L28 6 L36 20 L44 6 L52 20 L60 6 L68 20 L76 6 L84 20 L92 6 L104 18"
+            stroke="#6366f1"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right Editorial Text Column -->
+    <div class="text">
+      <h2 class="type-display">
+        <span data-scramble aria-label="About">About</span>
+        <svg class="heading-brush" viewBox="0 0 320 14" preserveAspectRatio="none" data-paint-in aria-hidden="true">
+          <path d="M2 10 Q80 4 170 9 T318 6" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none" />
+        </svg>
+      </h2>
+
+      <p class="bio type-body">
+        {SITE.about.bioParts.map((part) => {
+          if (part.mark === 'highlight' || part.mark === 'highlight-fit') {
+            return (
+              <span class="mark">{part.text}<span class="highlight" aria-hidden="true" data-swipe-in></span></span>
+            );
+          }
+          if (part.mark === 'box') {
+            return (
+              <span class="mark box-mark">{part.text}<svg class="box" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="90" cy="20" rx="86" ry="16" fill="none" stroke="#000" stroke-width="1.35" vector-effect="non-scaling-stroke" /></svg></span>
+            );
+          }
+          return part.text;
+        })}
+      </p>
+
+      <div class="links">
+        {SITE.about.links.map((l) => (
+          <a class="link type-cta" href={l.href}>
+            <span class="hl">{l.label}</span>
+            <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2 10 L10 2 M4 2 H10 V8" />
+            </svg>
+          </a>
+        ))}
+      </div>
+
+      <!-- Lilac Visit Counter Pill -->
+      <div class="visits-pill" aria-label="Recent visitors">
+        <span class="v-item"><b data-visits-today>14</b> today</span>
+        <span class="v-sep" aria-hidden="true">☕</span>
+        <span class="v-item"><b data-visits-week>86</b> week</span>
+      </div>
+    </div>
+  </div>
+</SectionLayout>
+
+<style>
+  .canvas {
+    position: absolute;
+    inset: 0;
+  }
+
+  .grid-line {
+    background: var(--guide-line);
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .grid-line.h {
+    left: 0;
+    right: 0;
+    top: calc(var(--at) * var(--py));
+    height: 1px;
+  }
+
+  .grid-line.v {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--at) * var(--px));
+    width: 1px;
+  }
+
+  .collage {
+    position: absolute;
+    left: calc(165 * var(--px));
+    top: calc(168 * var(--py));
+    width: calc(315 * var(--px));
+    height: calc(395 * var(--px));
+    z-index: 2;
+  }
+
+  .backing-sheet {
+    width: 100%;
+    height: 100%;
+    background: #ecece8;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    box-shadow: 0 calc(8 * var(--px)) calc(24 * var(--px)) rgba(0, 0, 0, 0.08);
+    rotate: -2.2deg;
+    position: relative;
+    padding: calc(46 * var(--px)) calc(34 * var(--px)) calc(42 * var(--px));
+  }
+
+  .tape-top {
+    position: absolute;
+    top: calc(-18 * var(--px));
+    left: 50%;
+    translate: -50% 0;
+    width: calc(205 * var(--px));
+    height: calc(46 * var(--px));
+    background: rgba(214, 212, 206, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    rotate: -2.8deg;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .backing-hand {
+    position: absolute;
+    top: calc(18 * var(--px));
+    left: calc(28 * var(--px));
+    font-family: serif;
+    font-style: italic;
+    font-size: calc(18 * var(--px));
+    color: #111;
+  }
+
+  .portrait-frame {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid #000;
+    rotate: -1deg;
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .paperclip {
+    position: absolute;
+    right: calc(-34 * var(--px));
+    top: calc(158 * var(--px));
+    width: calc(82 * var(--px));
+    rotate: 22deg;
+  }
+
+  .pixel-ring {
+    position: absolute;
+    left: calc(-20 * var(--px));
+    bottom: calc(18 * var(--px));
+    width: calc(42 * var(--px));
+  }
+
+  .yellow-stamp {
+    position: absolute;
+    right: calc(-18 * var(--px));
+    bottom: calc(44 * var(--px));
+    width: calc(48 * var(--px));
+    height: calc(48 * var(--px));
+    background: var(--butter-yellow);
+    border: 1.5px solid #000;
+    border-radius: calc(10 * var(--px));
+    display: grid;
+    place-items: center;
+    font-size: calc(24 * var(--px));
+    font-weight: 700;
+    rotate: 12deg;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  .scribble {
+    position: absolute;
+    right: calc(44 * var(--px));
+    bottom: calc(-18 * var(--px));
+    width: calc(112 * var(--px));
+  }
+
+  /* Right Copy Column */
+  .text {
+    left: calc(624.57 * var(--px));
+    top: calc(92 * var(--py));
+    width: calc(560 * var(--px));
+    z-index: 3;
+    position: absolute;
+  }
+
+  h2 {
+    width: max-content;
+    position: relative;
+  }
+
+  .bio {
+    margin-top: calc(58 * var(--px));
+    line-height: 1.65;
+  }
+
+  .box-mark {
+    display: inline-block;
+    position: relative;
+    padding-inline: 0.3ch;
+  }
+
+  .box {
+    position: absolute;
+    left: -0.7ch;
+    top: -0.32em;
+    width: calc(100% + 1.4ch);
+    height: 1.82em;
+    pointer-events: none;
+  }
+
+  .links {
+    gap: calc(36 * var(--px));
+    margin-top: calc(56 * var(--px));
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .link {
+    align-items: center;
+    gap: calc(5 * var(--px));
+    white-space: nowrap;
+    text-transform: none;
+    text-decoration: none;
+    display: inline-flex;
+  }
+
+  .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4px;
+    stroke-linecap: square;
+    width: 0.65em;
+    height: 0.65em;
+  }
+
+  .link:focus-visible {
+    outline: 2px solid var(--pure-black);
+    outline-offset: calc(4 * var(--px));
+  }
+
+  .visits-pill {
+    margin-top: calc(48 * var(--px));
+    display: inline-flex;
+    align-items: center;
+    gap: calc(12 * var(--px));
+    background: var(--lilac-accent);
+    border: 1.2px solid #000;
+    border-radius: 999px;
+    padding: calc(8 * var(--px)) calc(18 * var(--px));
+    font-size: max(10px, calc(10 * var(--px)));
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    rotate: -2deg;
+  }
+
+  .v-sep {
+    font-size: max(12px, calc(12 * var(--px)));
+  }
+
+  @media (width <= 767px) {
+    .canvas {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: calc(28 * var(--px)) calc(18 * var(--px)) calc(64 * var(--px));
+    }
+    .grid-line {
+      display: none;
+    }
+    .text {
+      position: static;
+      width: auto;
+      display: contents;
+    }
+    h2 {
+      order: 1;
+      font-size: calc(40 * var(--px));
+    }
+    .collage {
+      position: relative;
+      left: auto;
+      top: auto;
+      order: 2;
+      width: calc(240 * var(--px));
+      height: calc(295 * var(--px));
+      margin: calc(34 * var(--px)) auto calc(24 * var(--px));
+    }
+    .bio {
+      order: 3;
+      margin-top: calc(16 * var(--px));
+      font-size: max(12px, calc(12 * var(--px)));
+    }
+    .links {
+      order: 4;
+      margin-top: calc(28 * var(--px));
+      gap: calc(20 * var(--px));
+    }
+    .visits-pill {
+      order: 5;
+      align-self: flex-start;
+      margin-top: calc(28 * var(--px));
+    }
+  }
+</style>

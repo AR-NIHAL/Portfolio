@@ -1,0 +1,258 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import Footer from '../../components/Footer.astro';
+import { WORK_ITEMS } from '../../data/site';
+---
+
+<SectionLayout title="Work" section="work" scrollable={true}>
+  <h1 class="visually-hidden">Work</h1>
+  <div class="work">
+    <!-- Subtle drafting guide lines -->
+    <span class="guide h" style="--at:150" aria-hidden="true"></span>
+    <span class="guide h" style="--at:196" aria-hidden="true"></span>
+    <span class="guide v" style="--at:160" aria-hidden="true"></span>
+    <span class="guide v" style="--at:640" aria-hidden="true"></span>
+    <span class="guide v" style="--at:1120" aria-hidden="true"></span>
+
+    <div class="intro">
+      <h2 class="type-display" aria-label="Selected work" data-scramble>Selected work</h2>
+      <p class="type-body-2">
+        Recent projects: illustration systems, brand identities and campaigns, each taken from{' '}
+        <span class="mark">
+          first sketch to final pixel.
+          <span class="highlight" aria-hidden="true" data-swipe-in></span>
+        </span>
+      </p>
+    </div>
+
+    <ul class="grid">
+      {WORK_ITEMS.map((item, idx) => (
+        <li class="item">
+          <div class="card">
+            <a
+              href={`/work/${item.slug}`}
+              aria-label={item.title}
+              data-work-card
+              data-cursor-tag={`Open · ${item.category}`}
+            >
+              <img src={item.cover} alt={item.coverAlt} loading={idx < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <template data-flick-frames>
+                {item.flickFrames.map((src) => (
+                  <img class="frame" src={src} alt="" loading="lazy" decoding="async" />
+                ))}
+              </template>
+            </a>
+            {idx === 0 && (
+              <svg class="clip-accent" viewBox="0 0 70 60" fill="none" aria-hidden="true">
+                <path
+                  d="M18 46 L48 16 C55 9 65 19 58 26 L26 58 C17 67 3 53 12 44 L42 14 C47 9 53 15 48 20 L24 44"
+                  stroke="#000"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M18 46 L48 16 C55 9 65 19 58 26 L26 58 C17 67 3 53 12 44 L42 14 C47 9 53 15 48 20 L24 44"
+                  stroke="#e4e4e7"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+            )}
+          </div>
+          <a class="caption type-meta" href={`/work/${item.slug}`} tabindex="-1" aria-hidden="true">
+            <span>{item.title}</span>
+            <span class="category">{item.category}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <Footer class="work-footer" />
+  </div>
+</SectionLayout>
+
+<style>
+  .work {
+    --py: var(--px);
+    padding: calc(104 * var(--px)) calc(160 * var(--px)) calc(80 * var(--px));
+    position: relative;
+    min-height: 100%;
+  }
+
+  .guide {
+    background: var(--guide-line);
+    pointer-events: none;
+    z-index: 0;
+    position: absolute;
+  }
+
+  .guide.h {
+    left: 0;
+    right: 0;
+    top: calc(var(--at) * var(--px));
+    height: 1px;
+  }
+
+  .guide.v {
+    top: 0;
+    bottom: 0;
+    left: calc(var(--at) * var(--px));
+    width: 1px;
+  }
+
+  .intro {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: last baseline;
+    gap: calc(32 * var(--px));
+    margin-bottom: calc(64 * var(--px));
+  }
+
+  .intro h2 {
+    font-size: calc(48 * var(--px));
+    white-space: nowrap;
+  }
+
+  .intro p {
+    width: calc(400 * var(--px));
+  }
+
+  .grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(42 * var(--px)) calc(32 * var(--px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    aspect-ratio: 543.07 / 317.16;
+    background: var(--light-gray);
+    border-radius: calc(30 * var(--px));
+    position: relative;
+    overflow: visible;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover {
+    transform: translateY(calc(-4 * var(--px)));
+  }
+
+  .card::after {
+    content: '';
+    z-index: 2;
+    border: calc(0.6 * var(--px)) solid rgba(0, 0, 0, 0.14);
+    border-radius: inherit;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  .card a {
+    border-radius: inherit;
+    width: 100%;
+    height: 100%;
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card :global(img.frame) {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card :global(img.frame.is-on) {
+    opacity: 1;
+  }
+
+  .card a:focus-visible {
+    outline: 2px solid var(--pure-black);
+    outline-offset: calc(4 * var(--px));
+  }
+
+  .clip-accent {
+    position: absolute;
+    right: calc(-18 * var(--px));
+    top: calc(36 * var(--px));
+    width: calc(64 * var(--px));
+    z-index: 4;
+    rotate: 28deg;
+    pointer-events: none;
+  }
+
+  .caption {
+    justify-content: space-between;
+    gap: calc(16 * var(--px));
+    margin-top: calc(12 * var(--px));
+    color: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    display: flex;
+  }
+
+  .caption .category {
+    opacity: 0.5;
+  }
+
+  .work-footer {
+    margin-top: calc(110 * var(--px));
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (width <= 767px) {
+    .work {
+      padding: calc(32 * var(--px)) calc(16 * var(--px)) calc(56 * var(--px));
+    }
+    .guide,
+    .clip-accent {
+      display: none;
+    }
+    .intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(14 * var(--px));
+      margin-bottom: calc(32 * var(--px));
+    }
+    .intro h2 {
+      font-size: calc(34 * var(--px));
+    }
+    .intro p {
+      width: auto;
+      font-size: max(10px, calc(10 * var(--px)));
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: calc(28 * var(--px));
+    }
+    .card {
+      border-radius: calc(18 * var(--px));
+    }
+    .caption {
+      white-space: normal;
+      margin-top: calc(10 * var(--px));
+    }
+    .caption .category {
+      text-align: right;
+    }
+    .work-footer {
+      margin-top: calc(56 * var(--px));
+    }
+  }
+</style>

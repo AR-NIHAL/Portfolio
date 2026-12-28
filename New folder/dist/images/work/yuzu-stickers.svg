@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" fill="#fffefa"/>
+  <!-- Postage stamp sheets -->
+  <g transform="translate(160 110) rotate(-6)">
+    <rect width="260" height="320" rx="4" fill="#cae5f0" stroke="#000" stroke-width="2" stroke-dasharray="10 6"/>
+    <rect x="20" y="20" width="220" height="280" fill="#fffefa" stroke="#000" stroke-width="1.5"/>
+    <circle cx="130" cy="145" r="56" fill="#ff7e4d" stroke="#000" stroke-width="2"/>
+    <path d="M20 220 Q90 175 150 212 T240 198 V300 H20 Z" fill="#b8cf7a" stroke="#000" stroke-width="2"/>
+    <text x="130" y="64" text-anchor="middle" fill="#000" font-family="monospace" font-size="14" letter-spacing="3">YUZU 01</text>
+  </g>
+  <g transform="translate(470 155) rotate(4)">
+    <rect width="260" height="320" rx="4" fill="#ffd6ec" stroke="#000" stroke-width="2" stroke-dasharray="10 6"/>
+    <rect x="20" y="20" width="220" height="280" fill="#fffefa" stroke="#000" stroke-width="1.5"/>
+    <path d="M130 220 C130 160 95 140 95 110 C95 85 130 92 130 120 C130 92 165 85 165 110 C165 140 130 160 130 220 Z" fill="#b8cf7a" stroke="#000" stroke-width="2"/>
+    <line x1="130" y1="90" x2="130" y2="255" stroke="#000" stroke-width="2"/>
+    <text x="130" y="64" text-anchor="middle" fill="#000" font-family="monospace" font-size="14" letter-spacing="3">SENCHA</text>
+  </g>
+  <!-- Color swatch chips -->
+  <g transform="translate(815 135) rotate(-2)">
+    <rect width="225" height="96" rx="14" fill="#ffd6ec" stroke="#000" stroke-width="2"/>
+    <text x="20" y="54" fill="#000" font-family="monospace" font-size="13" font-weight="600">#FFD6EC</text>
+  </g>
+  <g transform="translate(835 245) rotate(2)">
+    <rect width="225" height="96" rx="14" fill="#cae5f0" stroke="#000" stroke-width="2"/>
+    <text x="20" y="54" fill="#000" font-family="monospace" font-size="13" font-weight="600">#CAE5F0</text>
+  </g>
+  <g transform="translate(818 356) rotate(-1)">
+    <rect width="225" height="96" rx="14" fill="#b8cf7a" stroke="#000" stroke-width="2"/>
+    <text x="20" y="54" fill="#000" font-family="monospace" font-size="13" font-weight="600">#B8CF7A</text>
+  </g>
+  <g transform="translate(832 468) rotate(3)">
+    <rect width="225" height="96" rx="14" fill="#ff7e4d" stroke="#000" stroke-width="2"/>
+    <text x="20" y="54" fill="#000" font-family="monospace" font-size="13" font-weight="600">#FF7E4D</text>
+  </g>
+</svg>

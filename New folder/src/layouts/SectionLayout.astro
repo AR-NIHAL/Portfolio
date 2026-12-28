@@ -1,0 +1,114 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import FolderNav from '../components/FolderNav.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  section: 'work' | 'archive' | 'about' | 'contact';
+  dark?: boolean;
+  scrollable?: boolean;
+  workBackHref?: string;
+}
+
+const { title, section, dark = false, scrollable = false, workBackHref } = Astro.props;
+---
+
+<BaseLayout title={`${title} — ${SITE.name}`}>
+  <div class="section">
+    <div class="stage">
+      <FolderNav active={section} darkSheet={dark} workBackHref={workBackHref} />
+      <main
+        class:list={['sheet', { dark, scroll: scrollable }]}
+        style="view-transition-name: sheet;"
+      >
+        <slot />
+      </main>
+      <p class:list={['version type-meta', { 'is-dark': dark }]} aria-hidden="true">
+        {SITE.edition}
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .section {
+    background: var(--light-gray);
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+  }
+
+  .stage {
+    --px: calc(100cqw / 1280);
+    --py: min(var(--px), 100cqh / 832);
+    position: absolute;
+    inset: 0;
+  }
+
+  .sheet {
+    left: 0;
+    right: 0;
+    top: calc(68 * var(--px) - 1px);
+    bottom: 0;
+    background: var(--cream);
+    color: var(--pure-black);
+    z-index: 10;
+    border-top: 1px solid transparent;
+    position: absolute;
+    overflow: clip;
+  }
+
+  .sheet.dark {
+    background: var(--pure-black);
+    color: var(--white);
+  }
+
+  .sheet.scroll {
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    overflow-y: auto;
+  }
+
+  .sheet.scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .version {
+    right: calc(74 * var(--px));
+    bottom: calc(74 * var(--px));
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    z-index: 12;
+    position: fixed;
+    rotate: 180deg;
+    pointer-events: none;
+    color: var(--pure-black);
+    opacity: 0.72;
+  }
+
+  .version.is-dark {
+    color: var(--white);
+    opacity: 0.55;
+  }
+
+  @media (width <= 767px) {
+    .stage {
+      --px: calc(100cqw / 390);
+      --py: var(--px);
+    }
+    .sheet {
+      top: calc(44 * var(--px) - 1px);
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      overflow: hidden auto;
+    }
+    .sheet::-webkit-scrollbar {
+      display: none;
+    }
+    .version {
+      display: none;
+    }
+  }
+</style>

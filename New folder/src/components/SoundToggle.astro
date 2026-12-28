@@ -1,0 +1,73 @@
+<button
+  class="sound tap"
+  type="button"
+  data-sound-toggle
+  aria-pressed="false"
+  aria-label="Toggle UI sound effects"
+>
+  <span class="face on">
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path
+        d="M18 1L22.3 3.6L27.4 3.8L29.7 8.3L33.8 11.2L33.3 16.3L35.2 21L32.1 25L31.1 30L26.3 31.6L22.8 35.2L18 34L13.1 35.2L9.6 31.6L4.8 30L3.9 25L0.7 21L2.6 16.3L2.1 11.2L6.2 8.3L8.5 3.8L13.6 3.6L18 1Z"
+        fill="#AFAEFF"
+        stroke="#000"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+      />
+      <path d="M10.5 15.2H14L18.8 11.2V24.8L14 20.8H10.5V15.2Z" stroke="#000" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M22.2 14.2C23.7 15.5 23.7 20.5 22.2 21.8M25 11.8C27.8 14.2 27.8 21.8 25 24.2" stroke="#000" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </span>
+  <span class="face off">
+    <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path
+        d="M18 1L22.3 3.6L27.4 3.8L29.7 8.3L33.8 11.2L33.3 16.3L35.2 21L32.1 25L31.1 30L26.3 31.6L22.8 35.2L18 34L13.1 35.2L9.6 31.6L4.8 30L3.9 25L0.7 21L2.6 16.3L2.1 11.2L6.2 8.3L8.5 3.8L13.6 3.6L18 1Z"
+        fill="#AFAEFF"
+        stroke="#000"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+      />
+      <path d="M10.5 15.2H14L18.8 11.2V24.8L14 20.8H10.5V15.2Z" stroke="#000" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M22.4 14.4L27.2 21.6M27.2 14.4L22.4 21.6" stroke="#000" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  </span>
+</button>
+
+<style>
+  .sound {
+    all: unset;
+    width: calc(38 * var(--px));
+    height: calc(38 * var(--px));
+    cursor: pointer;
+    display: block;
+    position: relative;
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .sound:hover {
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  .sound:focus-visible {
+    outline: 1.5px solid var(--pure-black);
+    outline-offset: calc(3 * var(--px));
+    border-radius: 50%;
+  }
+
+  .face {
+    width: 100%;
+    height: 100%;
+    display: none;
+  }
+
+  .face svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .sound[aria-pressed='true'] .on,
+  .sound[aria-pressed='false'] .off {
+    display: block;
+  }
+</style>

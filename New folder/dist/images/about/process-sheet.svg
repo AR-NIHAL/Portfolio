@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 420" fill="none">
+  <rect width="340" height="420" fill="#fffefa"/>
+  <!-- Grid paper lines -->
+  <g stroke="#e6e5de" stroke-width="1">
+    <path d="M0 60 H340 M0 120 H340 M0 180 H340 M0 240 H340 M0 300 H340 M0 360 H340"/>
+    <path d="M60 0 V420 M120 0 V420 M180 0 V420 M240 0 V420 M300 0 V420"/>
+  </g>
+  <!-- Wireframe sketch card -->
+  <rect x="64" y="54" width="212" height="128" rx="10" fill="#000" opacity="0.06"/>
+  <rect x="74" y="64" width="192" height="108" rx="8" fill="#fffefa" stroke="#000" stroke-width="2"/>
+  <path d="M98 144 C132 94 186 150 240 94" stroke="#1d4ed8" stroke-width="3" fill="none"/>
+  <circle cx="132" cy="118" r="18" fill="#b9ebd4" stroke="#000" stroke-width="1.5"/>
+  <!-- Iteration curved arrows & micro notes -->
+  <path d="M76 232 C42 252 46 312 104 316" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <polygon points="104,316 92,308 94,324" fill="#000"/>
+  <text x="128" y="236" fill="#000" font-family="monospace" font-size="13">Ideation</text>
+  <text x="148" y="286" fill="#000" font-family="monospace" font-size="13">Iteration</text>
+  <text x="132" y="338" fill="#000" font-family="monospace" font-size="13">Refinement</text>
+  <path d="M126 350 Q192 362 246 346" stroke="#ff7e4d" stroke-width="3" stroke-linecap="round"/>
+</svg>

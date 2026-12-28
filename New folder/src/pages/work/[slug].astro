@@ -1,0 +1,493 @@
+---
+import SectionLayout from '../../layouts/SectionLayout.astro';
+import { WORK_ITEMS, type CaseStudy } from '../../data/site';
+
+export function getStaticPaths() {
+  return WORK_ITEMS.map((item, idx) => ({
+    params: { slug: item.slug },
+    props: {
+      item,
+      next: WORK_ITEMS[(idx + 1) % WORK_ITEMS.length],
+    },
+  }));
+}
+
+interface Props {
+  item: CaseStudy;
+  next: CaseStudy;
+}
+
+const { item, next } = Astro.props;
+const isDark = item.theme === 'dark';
+---
+
+<SectionLayout
+  title={item.title}
+  section="work"
+  dark={isDark}
+  scrollable={true}
+  workBackHref="/work"
+>
+  <h1 class="visually-hidden">{item.title}</h1>
+  <div class:list={['project', { dark: isDark }]}>
+    <header class="head">
+      <a class="back type-meta" href="/work">
+        <span class="hl"><span aria-hidden="true">←</span> Back to Work</span>
+      </a>
+      <p class="name">{item.title}</p>
+      <p class="facts type-meta">{item.category} · {item.client} · {item.year} · {item.role}</p>
+    </header>
+
+    <section class="intro">
+      <p class="type-meta">Overview</p>
+      <div class="copy">
+        <p class="lead">
+          <span class="mark">
+            <span class="lead-text">{item.lead}</span>
+            <span class="highlight" aria-hidden="true" data-swipe-in></span>
+          </span>
+        </p>
+        <p class="summary type-body-2">{item.summary}</p>
+      </div>
+    </section>
+
+    <svg class="rule" viewBox="0 0 800 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 6 Q50 1 100 6 T200 6 T300 6 T400 6 T500 6 T600 6 T700 6 T800 6" />
+    </svg>
+
+    <div class="boards">
+      {item.boards.map((board) => (
+        <div class="board-block">
+          {board.chapter && <p class="chapter type-meta">{board.chapter}</p>}
+          {board.image ? (
+            <section
+              class:list={['board', { dark: isDark || board.dark }]}
+              style={`aspect-ratio: ${board.aspect};`}
+              data-cursor-tag={board.tag}
+            >
+              <img class="art" src={board.image} alt={board.alt} loading="eager" decoding="async" />
+            </section>
+          ) : (
+            <section
+              class:list={['board panel', { dark: isDark || board.dark }]}
+              data-cursor-tag={board.tag}
+            >
+              <div class="panel-head">
+                {board.label && <p class="panel-label">{board.label}</p>}
+                {board.title && <h2 class="panel-title">{board.title}</h2>}
+                {board.body && <p class="panel-body">{board.body}</p>}
+              </div>
+
+              <div class="panel-extra">
+                {board.stats && (
+                  <div class="stats">
+                    {board.stats.map((s) => (
+                      <div class="stat">
+                        <span class="stat-val">{s.value}</span>
+                        <span class="stat-lbl">{s.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {board.paletteSwatches && (
+                  <div class="swatches">
+                    {board.paletteSwatches.map((sw) => (
+                      <div class="swatch">
+                        <span class="chip" style={`background:${sw.hex};`}></span>
+                        <span class="sw-hex">{sw.hex}</span>
+                        <span class="sw-name">{sw.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+          {board.image && (board.title || board.body) && (
+            <div class="caption-row">
+              {board.label && <p class="note-label">{board.label}</p>}
+              {board.title && <h3 class="note-title">{board.title}</h3>}
+              {board.body && <p class="note-body">{board.body}</p>}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <svg class="rule" viewBox="0 0 800 12" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 6 Q50 1 100 6 T200 6 T300 6 T400 6 T500 6 T600 6 T700 6 T800 6" />
+    </svg>
+
+    <a class="next" href={`/work/${next.slug}`} data-cursor-tag="Next project →">
+      <div class="next-text">
+        <span class="next-label type-meta">Next project</span>
+        <span class="next-title"><span class="hl">{next.title}</span></span>
+      </div>
+      <div class="next-card">
+        <img class="art" src={next.cover} alt={next.coverAlt} loading="lazy" />
+      </div>
+    </a>
+  </div>
+</SectionLayout>
+
+<style>
+  .project {
+    --edge: rgba(0, 0, 0, 0.14);
+    width: calc(800 * var(--px));
+    padding: calc(80 * var(--px)) 0 calc(140 * var(--px));
+    gap: calc(56 * var(--px));
+    flex-direction: column;
+    margin: 0 auto;
+    display: flex;
+  }
+
+  .project.dark {
+    --edge: rgba(255, 255, 255, 0.18);
+  }
+
+  .head {
+    gap: calc(14 * var(--px));
+    flex-direction: column;
+    display: flex;
+  }
+
+  .back {
+    color: inherit;
+    align-self: flex-start;
+    text-decoration: none;
+  }
+
+  .project.dark .back:hover .hl,
+  .project.dark .next:hover .hl {
+    color: var(--pure-black);
+  }
+
+  .name {
+    font-size: calc(40 * var(--px));
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1.1;
+  }
+
+  .facts {
+    opacity: 0.55;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .intro {
+    justify-content: space-between;
+    align-items: flex-start;
+    display: flex;
+    gap: calc(32 * var(--px));
+  }
+
+  .copy {
+    width: calc(440 * var(--px));
+    gap: calc(16 * var(--px));
+    flex-direction: column;
+    display: flex;
+  }
+
+  .lead {
+    font-size: calc(16 * var(--px));
+    letter-spacing: var(--tracking-tight);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .project.dark .lead-text {
+    color: var(--pure-black);
+    position: relative;
+    z-index: 1;
+  }
+
+  .project.dark .lead .highlight {
+    clip-path: inset(0 0% 0 0) !important;
+    z-index: 0;
+  }
+
+  .summary {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  .rule {
+    width: 100%;
+    height: calc(10 * var(--px));
+    display: block;
+    overflow: visible;
+  }
+
+  .rule path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.35;
+  }
+
+  .boards {
+    gap: calc(56 * var(--px));
+    flex-direction: column;
+    display: flex;
+  }
+
+  .board-block {
+    display: flex;
+    flex-direction: column;
+    gap: calc(18 * var(--px));
+  }
+
+  .chapter {
+    opacity: 0.65;
+  }
+
+  .board {
+    background: var(--white);
+    border-radius: calc(30 * var(--px));
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .board::after {
+    content: '';
+    border: calc(0.6 * var(--px)) solid var(--edge);
+    border-radius: inherit;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  .board.dark {
+    background: #0a0a0a;
+    color: var(--white);
+  }
+
+  .board .art {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .panel {
+    padding: calc(48 * var(--px)) calc(52 * var(--px));
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: calc(42 * var(--px));
+    align-items: start;
+  }
+
+  .panel-label {
+    font-size: max(10px, calc(10 * var(--px)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin: 0 0 calc(8 * var(--px));
+  }
+
+  .panel-title {
+    font-size: calc(22 * var(--px));
+    letter-spacing: var(--tracking-tight);
+    margin: 0 0 calc(12 * var(--px));
+    line-height: 1.2;
+    font-weight: 400;
+  }
+
+  .panel-body {
+    font-size: max(11px, calc(12 * var(--px)));
+    line-height: 1.6;
+    opacity: 0.72;
+    margin: 0;
+  }
+
+  .panel-extra {
+    display: flex;
+    flex-direction: column;
+    gap: calc(24 * var(--px));
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(16 * var(--px));
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: calc(4 * var(--px));
+    padding: calc(14 * var(--px));
+    border-radius: calc(14 * var(--px));
+    border: 1px solid var(--edge);
+  }
+
+  .stat-val {
+    font-size: calc(20 * var(--px));
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .stat-lbl {
+    font-size: max(9px, calc(9 * var(--px)));
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(12 * var(--px));
+  }
+
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--px));
+    padding: calc(8 * var(--px));
+    border-radius: calc(12 * var(--px));
+    border: 1px solid var(--edge);
+  }
+
+  .chip {
+    width: calc(26 * var(--px));
+    height: calc(26 * var(--px));
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    flex-shrink: 0;
+  }
+
+  .sw-hex {
+    font-size: max(10px, calc(10 * var(--px)));
+  }
+
+  .sw-name {
+    font-size: max(9px, calc(9 * var(--px)));
+    opacity: 0.55;
+    margin-left: auto;
+  }
+
+  .caption-row {
+    display: flex;
+    flex-direction: column;
+    gap: calc(6 * var(--px));
+    padding-inline: calc(8 * var(--px));
+  }
+
+  .note-label {
+    font-size: max(10px, calc(10 * var(--px)));
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin: 0;
+  }
+
+  .note-title {
+    font-size: calc(18 * var(--px));
+    letter-spacing: var(--tracking-tight);
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .note-body {
+    font-size: max(11px, calc(12 * var(--px)));
+    line-height: 1.6;
+    opacity: 0.72;
+    max-width: calc(620 * var(--px));
+    margin: 0;
+  }
+
+  .next {
+    color: inherit;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-decoration: none;
+    display: flex;
+    gap: calc(24 * var(--px));
+  }
+
+  .next-text {
+    gap: calc(10 * var(--px));
+    flex-direction: column;
+    display: flex;
+  }
+
+  .next-label {
+    opacity: 0.5;
+  }
+
+  .next-title {
+    font-size: calc(24 * var(--px));
+    letter-spacing: var(--tracking-tight);
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .next-card {
+    width: calc(440 * var(--px));
+    aspect-ratio: 543.07 / 317.16;
+    border-radius: calc(26 * var(--px));
+    background: var(--light-gray);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .next-card::after {
+    content: '';
+    border: calc(0.6 * var(--px)) solid var(--edge);
+    border-radius: inherit;
+    position: absolute;
+    inset: 0;
+  }
+
+  .next-card .art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (width <= 767px) {
+    .project {
+      width: auto;
+      padding: calc(28 * var(--px)) calc(16 * var(--px)) calc(72 * var(--px));
+      gap: calc(36 * var(--px));
+    }
+    .name {
+      font-size: calc(28 * var(--px));
+    }
+    .intro {
+      flex-direction: column;
+      gap: calc(12 * var(--px));
+    }
+    .copy {
+      width: auto;
+    }
+    .board,
+    .next-card {
+      border-radius: calc(16 * var(--px));
+    }
+    .panel {
+      grid-template-columns: 1fr;
+      padding: calc(24 * var(--px));
+      gap: calc(24 * var(--px));
+    }
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(8 * var(--px));
+    }
+    .swatches {
+      grid-template-columns: 1fr;
+    }
+    .next {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .next-card {
+      width: 100%;
+    }
+  }
+</style>

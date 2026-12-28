@@ -1,0 +1,843 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SoundToggle from '../components/SoundToggle.astro';
+import PeelSticker from '../components/PeelSticker.astro';
+import { SITE } from '../data/site';
+
+const TAB_PATH =
+  'M1119.59 42.8303C1127.48 61.1965 1145.55 73.1006 1165.53 73.1006H1280V478.936H0L0 73.1006H572.118C592.106 73.1006 610.173 61.1965 618.061 42.8303L623.454 30.2703C631.342 11.9041 649.409 0 669.397 0L1068.25 0C1088.24 0 1106.31 11.9041 1114.2 30.2703L1119.59 42.8303Z';
+---
+
+<BaseLayout title={`${SITE.name} — ${SITE.tagline}`}>
+  <div class="home">
+    <main class="stage">
+      <h1 class="visually-hidden">{SITE.name}, visual designer and creative technologist</h1>
+
+      <!-- Top Masthead -->
+      <header class="masthead">
+        <p class="type-title name" aria-label={SITE.name} data-scramble>{SITE.displayName}</p>
+        <p class="tagline type-meta" data-typewriter>Visual design / Motion<br />/ 3D &amp; Interactive</p>
+        <div class="sound-toggle">
+          <SoundToggle />
+        </div>
+        <div class="index-note">
+          <PeelSticker />
+        </div>
+      </header>
+
+      <!-- Subtle handwritten desk margin note -->
+      <svg class="margin-note" viewBox="0 0 210 120" fill="none" aria-hidden="true">
+        <path
+          d="M14 28 C44 18 76 34 110 22 C136 14 156 28 182 18 M20 56 C52 46 84 62 126 48 C150 40 166 50 192 44 M30 82 C62 72 92 86 122 76"
+          stroke="#6b6b6b"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-dasharray="2 3"
+          opacity="0.55"
+        />
+        <text x="18" y="42" fill="#4b5563" font-family="serif" font-style="italic" font-size="14" opacity="0.65">
+          "Keep every curve honest,
+        </text>
+        <text x="26" y="68" fill="#4b5563" font-family="serif" font-style="italic" font-size="14" opacity="0.65">
+          leave room to experiment."
+        </text>
+      </svg>
+
+      <!-- Stacked Organic Folder Navigation Bands -->
+      <nav aria-label="Sections">
+        <!-- 01 WORK -->
+        <a
+          class="band flip"
+          data-folder-tab="work"
+          href="/work"
+          style="--top:199.51;--lx:205.36;--ly:226.1;--ptop:90;--ptab:16;--color:var(--coral-orange);z-index:2;view-transition-name:folder-work;"
+        >
+          <svg class="shape shape-desk flip" viewBox="0 0 1280 478.936" preserveAspectRatio="none" aria-hidden="true">
+            <path d={TAB_PATH} />
+          </svg>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="label type-index no-ink">
+            01 <span class="label-word">Work<span class="label-underline" aria-hidden="true"></span></span>
+          </span>
+        </a>
+
+        <!-- 02 ARCHIVE -->
+        <a
+          class="band"
+          data-folder-tab="archive"
+          href="/archive"
+          style="--top:322.98;--lx:703.7;--ly:357.28;--ptop:194;--ptab:77;--color:var(--butter-yellow);z-index:4;view-transition-name:folder-archive;"
+        >
+          <svg class="shape shape-desk" viewBox="0 0 1280 478.936" preserveAspectRatio="none" aria-hidden="true">
+            <path d={TAB_PATH} />
+          </svg>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="label type-index no-ink">
+            02 <span class="label-word">Archive<span class="label-underline" aria-hidden="true"></span></span>
+          </span>
+        </a>
+
+        <!-- 03 ABOUT -->
+        <a
+          class="band flip"
+          data-folder-tab="about"
+          href="/about"
+          style="--top:445.38;--lx:205.36;--ly:469.71;--ptop:298;--ptab:138;--color:var(--powder-blue);z-index:6;view-transition-name:folder-about;"
+        >
+          <svg class="shape shape-desk flip" viewBox="0 0 1280 478.936" preserveAspectRatio="none" aria-hidden="true">
+            <path d={TAB_PATH} />
+          </svg>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="label type-index no-ink">
+            03 <span class="label-word">About<span class="label-underline" aria-hidden="true"></span></span>
+          </span>
+        </a>
+
+        <!-- 04 CONTACT -->
+        <a
+          class="band"
+          data-folder-tab="contact"
+          href="/contact"
+          style="--top:568.69;--lx:703.7;--ly:598.28;--ptop:402;--ptab:198;--color:var(--pastel-pink);z-index:11;view-transition-name:folder-contact;"
+        >
+          <svg class="shape shape-desk" viewBox="0 0 1280 478.936" preserveAspectRatio="none" aria-hidden="true">
+            <path d={TAB_PATH} />
+          </svg>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="label type-index no-ink">
+            04 <span class="label-word">Contact<span class="label-underline" aria-hidden="true"></span></span>
+          </span>
+        </a>
+      </nav>
+
+      <!-- 01 WORK Stickers: Starburst + Live Three.js 3D Globe Badge -->
+      <div class="piece burst-piece" aria-hidden="true">
+        <svg viewBox="0 0 90 90" fill="none">
+          <path
+            d="M45 4L50 30L69 12L58 35L85 32L61 46L82 65L55 56L56 85L43 58L25 81L34 54L6 57L30 43L9 24L36 33L34 5L45 4Z"
+            fill="#AFAEFF"
+            stroke="#000"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="piece globe-badge" data-three-globe data-grab-label="Spin 3D"></div>
+
+      <!-- 01 WORK Paperclipped Process Sheet (tucked between Work & Archive) -->
+      <div class="piece process-card" data-process-stack aria-hidden="true">
+        <img class="process-bg" src="/images/about/process-sheet.svg" alt="" />
+        <img class="process-thumb is-on" src="/images/work/yuzu-cover.jpg" alt="" />
+        <img class="process-thumb" src="/images/work/kairo-cover.jpg" alt="" />
+        <img class="process-thumb" src="/images/work/ledger-iso.svg" alt="" />
+        <!-- Crisp metallic paperclip SVG -->
+        <svg class="paperclip" viewBox="0 0 70 60" fill="none">
+          <path
+            d="M18 46 L48 16 C55 9 65 19 58 26 L26 58 C17 67 3 53 12 44 L42 14 C47 9 53 15 48 20 L24 44"
+            stroke="#222"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M18 46 L48 16 C55 9 65 19 58 26 L26 58 C17 67 3 53 12 44 L42 14 C47 9 53 15 48 20 L24 44"
+            stroke="#d4d4d8"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <!-- 02 ARCHIVE Stickers: Coral Recycle Triangle + Tilted Label -->
+      <div class="piece archive-label" aria-hidden="true">
+        <div class="spec-slip">
+          <span>STUDIO INDEX //</span>
+          <span>VER.02 SYSTEM</span>
+          <span>3D · MOTION · PRINT</span>
+        </div>
+        <svg class="tri-badge" viewBox="0 0 64 58" fill="none">
+          <path d="M32 5 L58 50 Q60 54 54 54 H10 Q4 54 6 50 Z" fill="#ff7e4d" stroke="#000" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M32 18 L43 38 H21 Z" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-dasharray="16 5" />
+        </svg>
+      </div>
+
+      <!-- 03 ABOUT Stickers: Taped Slide Mount Portrait Slideshow -->
+      <div class="piece slide-mount" data-slide-show aria-hidden="true">
+        <div class="slide-window">
+          <img class="slide is-on" src="/images/about/portrait.svg" alt="" />
+          <img class="slide" src="/images/work/arcana-cards.jpg" alt="" />
+          <img class="slide" src="/images/archive/archive-kinetic-poster.jpg" alt="" />
+          <div class="slide-flash"></div>
+        </div>
+        <span class="slide-num">12</span>
+        <span class="slide-note">Kyoto studio</span>
+        <div class="slide-tape"></div>
+      </div>
+
+      <!-- 03 ABOUT Geometry Starburst Sticker -->
+      <div class="piece geo-badge" aria-hidden="true">
+        <svg viewBox="0 0 112 78" fill="none">
+          <path
+            d="M56 3L64 13L77 8L80 20L94 18L92 30L106 34L98 44L108 55L94 58L96 70L82 67L76 76L63 69L52 76L43 67L29 73L26 61L11 63L16 51L4 44L14 35L6 24L20 22L21 10L35 15L42 4L51 12L56 3Z"
+            fill="#b8ff6b"
+            stroke="#000"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <text x="56" y="34" text-anchor="middle" fill="#000" font-family="serif" font-style="italic" font-size="11">Geometry</text>
+          <path d="M40 52 C44 42 56 40 68 48 M46 52 L42 60 M60 51 L64 60" stroke="#000" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="71" cy="44" r="3" fill="#000" />
+        </svg>
+      </div>
+
+      <!-- 04 CONTACT Stickers: Two-Heads Emblem + Perforated Postal Stamps -->
+      <div class="piece heads-badge" aria-hidden="true">
+        <svg viewBox="0 0 88 88" fill="none">
+          <circle cx="44" cy="44" r="36" fill="#cae5f0" stroke="#000" stroke-width="1.8" stroke-dasharray="6 3" />
+          <!-- Left profile facing right -->
+          <path d="M22 58 V46 C22 33 32 28 38 33 L42 40 L39 42 L41 47 L38 49 L38 58" fill="#cae5f0" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="34" cy="39" r="1.7" fill="#000" />
+          <!-- Right profile facing left -->
+          <path d="M66 58 V46 C66 33 56 28 50 33 L46 40 L49 42 L47 47 L50 49 L50 58" fill="#cae5f0" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="54" cy="39" r="1.7" fill="#000" />
+        </svg>
+      </div>
+
+      <div class="piece stamps-pair" aria-hidden="true">
+        <div class="stamp-card">
+          <div class="stamp-ring"></div>
+          <span class="stamp-mini">WEEKEND<br/><b>2027</b><br/>WEEKDAY</span>
+        </div>
+        <div class="stamp-card">
+          <span class="stamp-title">STUDIO<br/>POST</span>
+          <svg viewBox="0 0 28 24" class="stamp-flag" fill="none">
+            <line x1="6" y1="2" x2="6" y2="22" stroke="#000" stroke-width="2" />
+            <path d="M6 4 H24 L20 9 L24 14 H6 Z" fill="#000" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Phone tagline -->
+      <p class="phone-tagline" aria-hidden="true">
+        {SITE.taglineLines.map((l, i) => <>{i > 0 && <br />}{l}</>)}
+      </p>
+
+      <!-- Bottom-left Location with drawn oval loop -->
+      <p class="location type-meta">{SITE.location}</p>
+      <svg class="location-oval" viewBox="0 0 210 42" fill="none" aria-hidden="true">
+        <ellipse cx="105" cy="21" rx="98" ry="16" stroke="#000" stroke-width="1.2" stroke-dasharray="380" stroke-dashoffset="0" opacity="0.65" />
+      </svg>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  import { playShutter } from '../scripts/sound';
+
+  function initHomeCollage() {
+    // Process print stack cycling
+    const stack = document.querySelector<HTMLElement>('[data-process-stack]');
+    if (stack && stack.dataset.init !== '1') {
+      stack.dataset.init = '1';
+      const imgs = stack.querySelectorAll<HTMLImageElement>('.process-thumb');
+      let idx = 0;
+      const timer = window.setInterval(() => {
+        if (!document.body.contains(stack)) {
+          window.clearInterval(timer);
+          return;
+        }
+        imgs[idx]?.classList.remove('is-on');
+        idx = (idx + 1) % imgs.length;
+        imgs[idx]?.classList.add('is-on');
+      }, 2600);
+    }
+
+    // Slide-mount portrait cycling with soft flash
+    const mount = document.querySelector<HTMLElement>('[data-slide-show]');
+    if (mount && mount.dataset.init !== '1') {
+      mount.dataset.init = '1';
+      const slides = mount.querySelectorAll<HTMLImageElement>('.slide');
+      const flash = mount.querySelector<HTMLElement>('.slide-flash');
+      let idx = 0;
+      const timer = window.setInterval(() => {
+        if (!document.body.contains(mount)) {
+          window.clearInterval(timer);
+          return;
+        }
+        if (flash) {
+          flash.style.opacity = '0.75';
+          playShutter();
+          window.setTimeout(() => {
+            flash.style.opacity = '0';
+          }, 120);
+        }
+        slides[idx]?.classList.remove('is-on');
+        idx = (idx + 1) % slides.length;
+        slides[idx]?.classList.add('is-on');
+      }, 4200);
+    }
+  }
+
+  document.addEventListener('astro:page-load', initHomeCollage);
+</script>
+
+<style>
+  .home {
+    background: var(--light-gray);
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+  }
+
+  .stage {
+    --px: calc(100cqw / 1280);
+    --py: min(var(--px), 100cqh / 832);
+    --header-lift: 60;
+    position: absolute;
+    inset: 0;
+  }
+
+  .stage::before {
+    content: '';
+    left: 0;
+    right: 0;
+    top: calc((146.81 - var(--header-lift)) * var(--py));
+    border-top: 1px solid var(--pure-black);
+    z-index: 8;
+    position: absolute;
+  }
+
+  .masthead {
+    left: calc(81 * var(--px));
+    top: calc((82.86 - var(--header-lift)) * var(--py));
+    width: calc(1118 * var(--px));
+    z-index: 9;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    position: absolute;
+  }
+
+  .masthead .tagline {
+    left: calc(188 * var(--px));
+    width: calc(270 * var(--px));
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    line-height: 1.4;
+  }
+
+  .masthead .sound-toggle {
+    right: calc((156 + 18) * var(--px));
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  /* Margin handwritten note */
+  .margin-note {
+    position: absolute;
+    left: calc(825 * var(--px));
+    top: calc(122 * var(--py));
+    width: calc(230 * var(--px));
+    rotate: -4.5deg;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Folder Bands */
+  .band {
+    --lift: 0;
+    translate: 0 calc(var(--lift) * var(--px));
+    pointer-events: none;
+    touch-action: manipulation;
+    text-decoration: none;
+    position: absolute;
+    inset: 0;
+    transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .band:hover,
+  .band:focus-visible {
+    --lift: -8;
+  }
+
+  .band:focus-visible {
+    outline: none;
+  }
+
+  .band:focus-visible .label {
+    outline: 2px solid var(--pure-black);
+    outline-offset: calc(6 * var(--px));
+  }
+
+  .shape {
+    left: 0;
+    top: calc(var(--top) * var(--py));
+    width: calc(1280 * var(--px));
+    height: calc(478.936 * var(--px));
+    position: absolute;
+    overflow: visible;
+  }
+
+  .shape.flip {
+    scale: -1 1;
+  }
+
+  .shape path {
+    fill: var(--color);
+    pointer-events: visiblePainted;
+    cursor: pointer;
+  }
+
+  .fill {
+    left: -100vw;
+    right: -100vw;
+    top: calc(var(--top) * var(--py) + 73 * var(--px));
+    background: var(--color);
+    pointer-events: auto;
+    cursor: pointer;
+    height: 200vh;
+    position: absolute;
+  }
+
+  .label {
+    left: calc(var(--lx) * var(--px));
+    top: calc(var(--top) * var(--py) + (var(--ly) - var(--top)) * var(--px));
+    white-space: nowrap;
+    pointer-events: auto;
+    position: absolute;
+  }
+
+  .label-word {
+    display: inline-block;
+    position: relative;
+  }
+
+  .label-underline {
+    position: absolute;
+    left: -4%;
+    top: calc(56 * var(--px));
+    width: 108%;
+    height: calc(7 * var(--px));
+    background: var(--pure-black);
+    border-radius: 999px;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .band:hover .label-underline,
+  .band:focus-visible .label-underline {
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* Desk Sticker Pieces */
+  .piece {
+    position: absolute;
+    translate: -50% -50%;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .burst-piece {
+    left: calc(155 * var(--px));
+    top: calc(199.51 * var(--py) + 109 * var(--px));
+    width: calc(88 * var(--px));
+    height: calc(88 * var(--px));
+    z-index: 19;
+    animation: slow-spin 22s linear infinite;
+  }
+
+  @keyframes slow-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .globe-badge {
+    left: calc(214 * var(--px));
+    top: calc(199.51 * var(--py) + 122 * var(--px));
+    width: calc(54 * var(--px));
+    height: calc(44 * var(--px));
+    z-index: 20;
+    pointer-events: auto;
+    cursor: grab;
+  }
+
+  .globe-badge:active {
+    cursor: grabbing;
+  }
+
+  /* Process Sheet + Paperclip */
+  .process-card {
+    left: calc(534 * var(--px));
+    top: calc(199.51 * var(--py) + 79 * var(--px));
+    width: calc(116 * var(--px));
+    height: calc(152 * var(--px));
+    z-index: 3;
+    rotate: 1deg;
+    box-shadow: 0 calc(2 * var(--px)) calc(6 * var(--px)) rgba(0, 0, 0, 0.14);
+    background: var(--cream);
+  }
+
+  .process-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .process-thumb {
+    position: absolute;
+    left: 14%;
+    top: 11%;
+    width: 72%;
+    height: 44%;
+    object-fit: cover;
+    rotate: -3deg;
+    border: 1px solid #000;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .process-thumb.is-on {
+    opacity: 1;
+  }
+
+  .paperclip {
+    position: absolute;
+    left: -12%;
+    top: -12%;
+    width: 62%;
+    rotate: 14deg;
+    pointer-events: none;
+  }
+
+  /* Archive Sticker */
+  .archive-label {
+    left: calc(762 * var(--px));
+    top: calc(322.98 * var(--py) + 124 * var(--px));
+    width: calc(170 * var(--px));
+    height: calc(74 * var(--px));
+    z-index: 5;
+  }
+
+  .spec-slip {
+    position: absolute;
+    right: 0;
+    top: calc(8 * var(--px));
+    background: #fffefa;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    padding: calc(7 * var(--px)) calc(10 * var(--px));
+    font-size: calc(6.5 * var(--px));
+    line-height: 1.4;
+    display: flex;
+    flex-direction: column;
+    rotate: 14deg;
+    box-shadow: 0 calc(2 * var(--px)) calc(6 * var(--px)) rgba(0, 0, 0, 0.08);
+  }
+
+  .tri-badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(62 * var(--px));
+    rotate: -6deg;
+  }
+
+  /* Slide-mount portrait */
+  .slide-mount {
+    left: calc(564 * var(--px));
+    top: calc(445.38 * var(--py) + 66 * var(--px));
+    width: calc(146 * var(--px));
+    height: calc(146 * var(--px));
+    background: #f5f2dc;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 calc(3 * var(--px)) calc(8 * var(--px)) rgba(0, 0, 0, 0.1);
+    z-index: 7;
+    padding: calc(16 * var(--px)) calc(24 * var(--px)) calc(18 * var(--px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .slide-window {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .slide.is-on {
+    opacity: 1;
+  }
+
+  .slide-flash {
+    position: absolute;
+    inset: 0;
+    background: #fffdf2;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  .slide-num {
+    position: absolute;
+    left: calc(8 * var(--px));
+    bottom: calc(12 * var(--px));
+    font-size: calc(8 * var(--px));
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    opacity: 0.55;
+  }
+
+  .slide-note {
+    position: absolute;
+    right: calc(6 * var(--px));
+    top: calc(28 * var(--px));
+    font-family: serif;
+    font-style: italic;
+    font-size: calc(9 * var(--px));
+    writing-mode: vertical-rl;
+    opacity: 0.72;
+  }
+
+  .slide-tape {
+    position: absolute;
+    left: calc(-16 * var(--px));
+    top: calc(10 * var(--px));
+    width: calc(36 * var(--px));
+    height: calc(114 * var(--px));
+    background: rgba(232, 232, 228, 0.78);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    rotate: 2deg;
+  }
+
+  /* Geometry starburst */
+  .geo-badge {
+    left: calc(236 * var(--px));
+    top: calc(445.38 * var(--py) + 128 * var(--px));
+    width: calc(106 * var(--px));
+    z-index: 7;
+    rotate: 6deg;
+  }
+
+  /* Contact stamps */
+  .heads-badge {
+    left: calc(730 * var(--px));
+    top: calc(568.69 * var(--py) + 132 * var(--px));
+    width: calc(88 * var(--px));
+    z-index: 15;
+    rotate: -14deg;
+  }
+
+  .stamps-pair {
+    left: calc(994 * var(--px));
+    top: calc(568.69 * var(--py) + 136 * var(--px));
+    display: flex;
+    gap: 0;
+    z-index: 16;
+    rotate: 6.7deg;
+  }
+
+  .stamp-card {
+    width: calc(68 * var(--px));
+    height: calc(64 * var(--px));
+    background: var(--white);
+    border: 2px dashed rgba(0, 0, 0, 0.2);
+    outline: 1px solid rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: calc(4 * var(--px));
+    text-align: center;
+  }
+
+  .stamp-ring {
+    width: calc(46 * var(--px));
+    height: calc(46 * var(--px));
+    border-radius: 50%;
+    border: calc(3 * var(--px)) dashed #000;
+    position: absolute;
+  }
+
+  .stamp-mini {
+    font-size: calc(5.5 * var(--px));
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .stamp-title {
+    font-size: calc(6.5 * var(--px));
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+  }
+
+  .stamp-flag {
+    width: calc(24 * var(--px));
+    margin-top: calc(4 * var(--px));
+  }
+
+  /* Location */
+  .location {
+    cursor: default;
+    left: calc(98 * var(--px));
+    top: calc(832 * var(--py) - 92 * var(--px));
+    white-space: nowrap;
+    z-index: 14;
+    position: absolute;
+  }
+
+  .location-oval {
+    position: absolute;
+    left: calc(74 * var(--px));
+    top: calc(832 * var(--py) - 104 * var(--px));
+    width: calc(184 * var(--px));
+    z-index: 14;
+    pointer-events: none;
+  }
+
+  .phone-tagline {
+    display: none;
+    position: absolute;
+    right: calc(16 * var(--px));
+    top: calc(16 * var(--px));
+    text-align: right;
+    z-index: 14;
+    margin: 0;
+    font-size: max(9px, calc(9 * var(--px)));
+    letter-spacing: var(--tracking-wide);
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .burst-piece {
+      animation: none;
+    }
+    .band {
+      transition: none;
+    }
+  }
+
+  @media (width <= 767px) {
+    .stage {
+      --px: calc(100cqw / 390);
+      --foot: 84;
+      --ph: 100cqh;
+      --py: min(var(--px), (var(--ph) - var(--foot) * var(--px)) / 506);
+      --phone-y0: calc(var(--ph) - 506 * var(--py) - var(--foot) * var(--px));
+    }
+    .masthead {
+      left: calc(16 * var(--px));
+      top: calc(18 * var(--px));
+      width: calc(358 * var(--px));
+      height: calc(30 * var(--px));
+    }
+    .masthead .name {
+      font-size: calc(20 * var(--px));
+    }
+    .masthead .tagline,
+    .masthead .index-note,
+    .margin-note {
+      display: none;
+    }
+    .masthead .sound-toggle {
+      right: calc(108 * var(--px));
+    }
+    .phone-tagline {
+      display: block;
+    }
+    .stage::before {
+      top: calc(64 * var(--px));
+    }
+    .shape,
+    .shape.flip {
+      top: calc(var(--phone-y0) + var(--ptop) * var(--py));
+      left: calc((var(--ptab) - 165) * var(--px));
+      width: calc(380 * var(--px));
+      height: calc(262 * var(--px));
+      scale: none;
+    }
+    .fill {
+      top: calc(var(--phone-y0) + var(--ptop) * var(--py) + 40 * var(--px));
+    }
+    .label {
+      left: calc((var(--ptab) + 84) * var(--px));
+      top: calc(var(--phone-y0) + var(--ptop) * var(--py) + 12 * var(--px));
+      font-size: max(18px, calc(18 * var(--px)));
+      translate: -50%;
+    }
+    .label-underline {
+      height: 0.2em;
+      top: 1.15em;
+    }
+    .process-card,
+    .archive-label,
+    .slide-mount,
+    .geo-badge,
+    .heads-badge,
+    .stamps-pair {
+      scale: 0.56;
+    }
+    .burst-piece {
+      left: calc(294 * var(--px));
+      top: calc(var(--phone-y0) + 160 * var(--py));
+      width: calc(54 * var(--px));
+      height: calc(54 * var(--px));
+    }
+    .globe-badge {
+      left: calc(330 * var(--px));
+      top: calc(var(--phone-y0) + 170 * var(--py));
+      width: calc(38 * var(--px));
+      height: calc(30 * var(--px));
+    }
+    .process-card {
+      left: calc(54 * var(--px));
+      top: calc(var(--phone-y0) + 170 * var(--py));
+    }
+    .archive-label {
+      left: calc(82 * var(--px));
+      top: calc(var(--phone-y0) + 272 * var(--py));
+    }
+    .slide-mount {
+      left: calc(312 * var(--px));
+      top: calc(var(--phone-y0) + 372 * var(--py));
+    }
+    .geo-badge {
+      left: calc(92 * var(--px));
+      top: calc(var(--phone-y0) + 382 * var(--py));
+    }
+    .heads-badge {
+      left: calc(82 * var(--px));
+      top: calc(var(--phone-y0) + 482 * var(--py));
+    }
+    .stamps-pair {
+      left: calc(286 * var(--px));
+      top: calc(var(--phone-y0) + 482 * var(--py));
+    }
+    .location {
+      left: calc(34 * var(--px));
+      top: calc(var(--ph) - 38 * var(--px));
+      font-size: max(9px, calc(9 * var(--px)));
+    }
+    .location-oval {
+      left: calc(18 * var(--px));
+      top: calc(var(--ph) - 47 * var(--px));
+      width: calc(146 * var(--px));
+    }
+  }
+</style>
