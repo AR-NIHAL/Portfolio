@@ -1,0 +1,166 @@
+.pulse-boot {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #171925;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.pulse-boot.mounted {
+  background: rgb(23 25 37 / 99%);
+}
+
+/* Optical centre is the scanline, 62% down the glass. The same geometry
+   is used for the first HTML paint and the live BIOS, including on phones. */
+.pulse-boot__set {
+  --tube: min(63vw, 53dvh);
+  position: absolute;
+  width: var(--tube);
+  aspect-ratio: 4 / 3;
+  top: 50%;
+  left: 48.8%;
+  transform-origin: 50% 62%;
+  transform: translate3d(-50%, -104%, 0) perspective(calc(var(--tube) * 4))
+    rotateZ(-1.8deg) rotateX(-14deg) rotateY(9deg);
+}
+
+/* The CRT in the 2880 x 2400 projection is 512 x 384 at (1440, 850). */
+.pulse-boot__set::before {
+  content: '';
+  position: absolute;
+  background: url('/computer.webp') center / 100% 100% no-repeat,
+    var(--machine-preview) center / 100% 100% no-repeat;
+  top: -171.35417%;
+  left: -231.25%;
+  width: 562.5%;
+  height: 625%;
+  pointer-events: none;
+}
+
+@media (orientation: portrait) {
+  /* The phone image is the middle 1200 units of the same projection. */
+  .pulse-boot__set::before {
+    background-image: url('/computer-portrait.webp'), var(--machine-preview);
+    background-size: 100% 100%, 240% 100%;
+    width: 234.375%;
+    left: -67.1875%;
+  }
+}
+
+.pulse-boot__bios {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4.7% / 6.25%;
+  pointer-events: auto;
+}
+
+/* This strip is visible through 24 slots in the BIOS canvas. Only its
+   transform animates, so desktop work cannot block the edge of the bar. */
+.pulse-boot__meter {
+  position: absolute;
+  left: 6.34765625%;
+  top: 70.703125%;
+  width: 44.140625%;
+  height: 3.385417%;
+  background: #232832;
+  pointer-events: none;
+}
+.pulse-boot__meter i {
+  display: block;
+  height: 100%;
+  background: #52e458;
+  transform-origin: left center;
+  transform: scaleX(0.035);
+  will-change: transform;
+}
+
+/* The activity light keeps blinking on the compositor even when the next
+   chunk is being parsed. Keep its animation off the camera and the glass. */
+.pulse-boot__cursor {
+  position: absolute;
+  left: 6%;
+  top: 79.5%;
+  width: 1.9%;
+  height: 0.7%;
+  background: #92ff8e;
+  pointer-events: none;
+  animation: activity 550ms steps(2, jump-none) infinite alternate;
+}
+
+@keyframes activity {
+  to { opacity: 0; }
+}
+
+.entering .pulse-boot__cursor,
+.entering .pulse-boot__meter {
+  display: none;
+}
+
+.pulse-boot__dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 4 4' width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23261644' fill-opacity='.35' d='M0 0h2v2H0zM2 2h2v2H2z'/%3E%3Cpath fill='%23ffaaca' fill-opacity='.27' d='M2 0h1v2H2zM0 2h1v2H0z'/%3E%3C/svg%3E");
+  transition: opacity 650ms ease-in;
+}
+
+.entering .pulse-boot__dots {
+  opacity: 0;
+}
+
+.boot-pending {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  background: #141414;
+  color: #ddd9c9;
+  font:
+    clamp(12px, 1vw, 16px)/1.7 'Lucida Console',
+    monospace;
+  text-align: left;
+}
+.boot-pending span {
+  display: block;
+  padding: 1.5em 2em;
+  border-radius: 1em;
+  background: radial-gradient(ellipse at 25% 0%, #202022, #070707 70%);
+  box-shadow:
+    0 0 0 3px #111,
+    0 6px 20px #0009;
+}
+.boot-pending span::after {
+  content: '';
+  display: block;
+  margin-top: 1em;
+  height: 0.85em;
+  border: 2px solid #1d2426;
+  outline: 1px solid #757975;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8px, #101315 8px 10px),
+    linear-gradient(90deg, #6ee16b 22%, #252b32 22%);
+}
+
+#load-error, noscript {
+  position: fixed;
+  inset: 15% 10%;
+  font: 16px/1.5 monospace;
+  color: white;
+}
+#load-error a, noscript a {
+  color: #bff;
+}

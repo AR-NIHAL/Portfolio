@@ -1,0 +1,14 @@
+node_modules/
+dist/
+delivery/
+.cache/
+.art/
+.qa/
+coverage/
+playwright-report/
+test-results/
+*.local
+*.log
+.DS_Store
+*.tsbuildinfo
+*.zip

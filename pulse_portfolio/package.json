@@ -1,0 +1,43 @@
+{
+  "name": "pulse-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "render:computer": "node scripts/render-computer.mjs",
+    "render:icons": "node scripts/render-icons.mjs",
+    "render:art": "node scripts/art.mjs",
+    "render:skins": "node scripts/render-skins.mjs",
+    "build": "npm run typecheck && npm run validate && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.tools.json",
+    "validate": "node scripts/validate.ts",
+    "test:built": "playwright test -c playwright.build.config.ts",
+    "test:smoke": "playwright test tests/smoke.spec.ts",
+    "test:visual": "npm run build && playwright test -c playwright.visual.config.ts",
+    "check": "npm run build && npm run check:docs && npm run test:built",
+    "package": "npm run build && node scripts/package.mjs",
+    "backup": "node scripts/package.mjs --backup",
+    "check:docs": "node scripts/check-docs.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans": "^5.2.0",
+    "@fontsource-variable/noto-sans-mono": "^5.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "24.19.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "fflate": "0.8.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0"
+  }
+}

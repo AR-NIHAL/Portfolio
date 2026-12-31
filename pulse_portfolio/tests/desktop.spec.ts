@@ -1,0 +1,173 @@
+import { visit } from './helpers'
+import { test, expect } from '@playwright/test'
+import { gallery, profile, projects, services, steps } from '../src/data'
+
+test('startup runs on a fresh load and replays on reload in the same tab', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => {
+    const observer = new MutationObserver(() => {
+      const canvases = Array.from(document.querySelectorAll('.pulse-boot canvas'))
+      if (canvases.some((canvas) => canvas.getBoundingClientRect().width > 0)) {
+        document.documentElement.dataset.bootObserved = 'true'
+        observer.disconnect()
+      }
+    })
+    observer.observe(document, { subtree: true, childList: true })
+  })
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-boot-observed', 'true', { timeout: 15000 })
+  await expect(page.locator('.pulse-boot')).toHaveCount(0, { timeout: 12000 })
+  await expect(page.locator('#frame-home h1')).toBeInViewport()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-boot-observed', 'true', { timeout: 10000 })
+  await page.keyboard.press('Escape')
+  await expect(page.locator('main')).not.toHaveAttribute('inert', '')
+  await expect(page.locator('#frame-home h1')).toBeInViewport()
+  await expect(page.locator('.pulse-boot')).toHaveCount(0)
+})
+
+test('a direct desktop link plays the intro and switching apps does not replay it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#/desktop')
+  await expect(page.locator('.pulse-boot')).toBeVisible({ timeout: 10000 })
+  await page.locator('.pulse-boot').click()
+  await expect(page.locator('main:not([inert])')).toBeVisible()
+  await expect(page.locator('.frame')).toHaveCount(0)
+  await page.locator('.shortcut').first().click()
+  await expect(page.locator('#frame-home h1')).toBeVisible()
+  await expect(page.locator('.pulse-boot,.boot-pending')).toHaveCount(0)
+})
+
+test.describe('touch startup', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+  test('a phone can skip the intro and keep its project deep link', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/#/project/3')
+    await expect(page.locator('.pulse-boot')).toBeVisible({ timeout: 10000 })
+    await page.locator('.pulse-boot').tap()
+    await expect(page.locator('#frame-project')).toBeVisible()
+    await expect(page).toHaveURL(/#\/project\/3$/)
+  })
+})
+
+test('the home window moves, resizes and retains its scroll position', async ({ page }) => {
+  await visit(page, '/#/home')
+  const home = page.locator('#frame-home')
+  const bar = home.locator('.bar')
+  await bar.dragTo(page.locator('main'), {
+    sourcePosition: { x: 100, y: 12 },
+    targetPosition: { x: 400, y: 30 },
+  })
+  expect((await home.boundingBox())!.x).toBeGreaterThan(220)
+  const oldWidth = (await home.boundingBox())!.width
+  const grip = home.locator('.grip')
+  await grip.dragTo(home, { sourcePosition: { x: 11, y: 11 }, targetPosition: { x: 700, y: 600 } })
+  expect((await home.boundingBox())!.width).toBeLessThan(oldWidth)
+  await bar.getByLabel('Maximize').click()
+  expect((await home.boundingBox())!.width).toBe(page.viewportSize()!.width)
+  await bar.getByLabel('Restore').click()
+  await home.locator('.lineup').evaluate((el) => el.scrollIntoView())
+  await bar.getByLabel('Minimize').click()
+  await expect(home).toBeHidden()
+  await page.locator('.tasks button').click()
+  await expect(home.locator('.lineup h2')).toBeInViewport()
+  await bar.getByLabel('Close').click()
+  await expect(home).toHaveCount(0)
+  await page.locator('.shortcut').first().click()
+  await expect(home.locator('h1')).toBeInViewport()
+})
+
+test('image, process, service and TV controls respond', async ({ page }) => {
+  await visit(page, '/#/home')
+  await page.getByLabel('TV power').click()
+  await expect(page.locator('.tvGlass')).toHaveClass(/blank/)
+  await page.getByLabel('Next channel').click()
+  await expect(page.locator('.tvCaption b')).toHaveText(projects[0].title)
+  await page.locator('.shots button').first().click()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.lightbox')).toContainText(gallery[1][0])
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.lightbox')).toBeHidden()
+  await page.locator('.steps button').last().click()
+  await expect(page.locator('.note b')).toContainText(steps[steps.length - 1][0])
+  await page.locator('.services button').last().click()
+  await expect(page.locator('.previewTV img')).toHaveAttribute('alt', services[services.length - 1][0] + ' preview')
+})
+
+test('Start opens the résumé prompt and downloads the PDF', async ({ page }) => {
+  await visit(page, '/#/desktop')
+  await page.locator('.start').click()
+  await page.locator('.startMenu').getByRole('button', { name: 'Resume' }).click()
+  await page.getByLabel('Download PDF').check()
+  const download = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'OK' }).click()
+  expect((await download).suggestedFilename()).toMatch(/Resume.pdf$/)
+  const response = await page.request.get(profile.resume)
+  expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
+})
+
+test('Start choices, language and reversible power off', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await visit(page, '/#/desktop')
+  await page.getByLabel('Desktop language').click()
+  await page.getByText(/বাংলা/).click()
+  await expect(page.locator('.shortcuts')).toContainText('পোর্টফোলিও')
+  await page.getByLabel('Desktop language').click()
+  await page.getByText(/English/).click()
+  await page.locator('.start').click()
+  await page.locator('.startMenu footer button').click()
+  await page.getByRole('button', { name: 'OK', exact: true }).click()
+  await expect(page.locator('.powerOff')).toBeVisible()
+  await page.locator('.powerOff').click()
+  await page.locator('.pulse-boot').click()
+  await expect(page.locator('#frame-home h1')).toBeInViewport()
+})
+
+test('Contact validates the brief and the back button restores Home', async ({ page }) => {
+  await visit(page, '/#/home')
+  await page.getByRole('button', { name: 'Start a project', exact: true }).click()
+  const contact = page.locator('#frame-contact')
+  await expect(contact.locator('.copyEmail')).toContainText(profile.email)
+  await contact.locator('input').fill('bad address')
+  await contact.getByText('Send project inquiry').click()
+  await expect(contact.locator('input:invalid')).toHaveCount(1)
+  await page.goBack()
+  await expect(page.locator('#frame-home')).toHaveClass(/active/)
+  await page.locator('.primaryActions').getByText('View the work').click()
+  await expect(page.locator('#frame-work')).toHaveClass(/active/)
+})
+
+test('desktop selection and moving a group do not launch a shortcut', async ({ page }) => {
+  await visit(page, '/#/desktop')
+  await page.locator('main:not([inert]) .shortcut').first().waitFor()
+  await page.mouse.move(2, 3)
+  await page.mouse.down()
+  await page.mouse.move(80, 170, { steps: 6 })
+  await page.mouse.up()
+  await expect(page.locator('.shortcut.selected')).toHaveCount(2)
+  await page.mouse.move(45, 30)
+  await page.mouse.down()
+  await page.mouse.move(245, 54, { steps: 8 })
+  await page.mouse.up()
+  await expect(page.locator('.frame')).toHaveCount(0)
+  expect((await page.locator('.shortcut').nth(1).boundingBox())!.x).toBeGreaterThan(180)
+  await page.locator('.shortcut').first().click()
+  await expect(page.locator('#frame-home h1')).toBeInViewport()
+})
+
+test('phone layout and reduced motion', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await visit(page, '/')
+  await expect(page.locator('.pulse-boot')).toHaveCount(0)
+  await expect(page.locator('main:not([inert])')).toBeVisible()
+  await expect(page.locator('.tvGlass')).toBeInViewport()
+  expect(await page.locator('.homeScroll').evaluate((el) => el.scrollWidth === el.clientWidth)).toBe(true)
+  await page.locator('.bar .min').click()
+  await page.locator('.shortcuts').getByText('About Me').click()
+  await expect(page.getByRole('heading', { name: profile.name })).toBeInViewport()
+  await page.getByText('View selected work').click()
+  await expect(page.locator('#frame-work')).toHaveClass(/active/)
+  await page.setViewportSize({ width: 1440, height: 840 })
+  await expect.poll(async () => (await page.locator('#frame-work').boundingBox())!.width).toBeGreaterThan(700)
+})

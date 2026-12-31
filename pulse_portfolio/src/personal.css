@@ -1,0 +1,469 @@
+.status {
+  height: 23px;
+  display: flex;
+  flex: none;
+  border-top: 1px solid white;
+  font-size: 12px;
+  align-items: center;
+  background: #ece9d8;
+}
+.status span {
+  margin: 1px 1px 1px 0;
+  padding: 1px 4px;
+  height: 19px;
+  box-shadow: inset 1px 1px 1px #c5c1af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status svg {
+  margin-right: 5px;
+}
+.status span:first-child {
+  width: 94px;
+  flex: none;
+}
+.status span + span {
+  flex: 1;
+  padding-right: 12px;
+}
+.gloss {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #233040;
+  gap: 8px;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 8px 20px;
+  text-decoration: none;
+  background: linear-gradient(#fff, #e4e5eb 26%, #d7d9e0 34%, #b6bac6);
+  box-shadow:
+    inset 0 1px #fffc,
+    inset 0 -1px 2px #0004,
+    0 2px 4px #0002,
+    0 9px 16px -8px #18253955;
+  border: 1px solid #717781;
+  border-radius: 4px;
+  text-shadow: 0 1px 1px #fff8;
+}
+.gloss.red {
+  background: linear-gradient(#ef9698, #d7474e 27%, #c61926 34%, #9d0009);
+  color: white;
+  text-shadow: 0 1px 1px #71020f;
+  border-color: #8b0c1b;
+  box-shadow:
+    inset 0 1px #fffc,
+    inset 0 -1px 3px #6b0006,
+    0 1px 3px #0003,
+    0 9px 16px -8px #88032166;
+}
+.gloss:hover,
+.xpButton:hover {
+  filter: brightness(1.07);
+  border-color: #134897;
+}
+.gloss:active,
+.xpButton:active {
+  filter: brightness(0.92);
+  transform: translateY(1px);
+}
+.xpButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(white 40%, #efeee8);
+  box-shadow: inset 0 0 1px 1px #dbd8c8;
+  border: 1px solid #003c74;
+  min-height: 23px;
+  gap: 7px;
+  border-radius: 3px;
+  padding: 2px 12px;
+  text-decoration: none;
+  color: #111;
+}
+.xpButton:focus-visible,
+.xpButton:hover {
+  box-shadow: inset 0 0 0 2px #ffcc67;
+}
+.identity,
+.actions,
+.copyEmail,
+.socials,
+.inquiry > div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.actions,
+.copyEmail,
+.inquiry > div {
+  flex-wrap: wrap;
+}
+.identity {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.identity h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+  color: #0438b9;
+}
+.identity .avatar {
+  flex: none;
+  filter: none;
+}
+.identity > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profileApp {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.profilePage {
+  background: white;
+  padding: 28px;
+  font-size: 14px;
+  line-height: 1.58;
+}
+.profilePage .identity {
+  font-size: 16px;
+  gap: 24px;
+}
+.profilePage .avatar {
+  width: 128px;
+  box-shadow:
+    0 0 0 4px white,
+    0 0 0 5px #c8ccdc,
+    0 4px 13px #0004;
+  margin: 4px;
+  border: none;
+}
+.profilePage > p {
+  max-width: 510px;
+  margin: 24px 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 0.75fr 1.45fr 1fr;
+  border-block: 1px solid #d9dfed;
+  margin-top: 24px;
+}
+.facts div {
+  padding: 12px 12px 12px 0;
+  color: #556075;
+  font-size: 12px;
+  font-weight: 600;
+}
+.facts div + div {
+  padding-left: 16px;
+  border-left: 1px solid #d9dfed;
+}
+.facts p {
+  font-weight: 400;
+  color: #111;
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+.profilePage section {
+  background: linear-gradient(110deg, #f8f9fd, #eef2fd);
+  border: 1px solid #b6c6f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 36px;
+}
+.profilePage h2 {
+  font-size: 14px;
+  padding: 8px 24px;
+  margin: 0;
+  color: #1b54cc;
+  background: linear-gradient(95deg, white, #c6cff3);
+}
+.profilePage article {
+  padding: 18px 24px;
+  border-bottom: 1px solid #e2e6f0;
+}
+.profilePage article p {
+  margin: 5px 0 0;
+}
+.profilePage .organization {
+  color: #315386;
+  margin-top: 2px;
+}
+.profilePage small {
+  float: right;
+  font-size: 12px;
+  color: #4a5062;
+  margin-left: 12px;
+}
+.socials {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 30px 0;
+  gap: 10px 26px;
+}
+.socials a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #111;
+  font-weight: 600;
+  font-size: 13px;
+}
+.socials a:hover {
+  text-decoration: underline;
+}
+.socials b {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#4494de, #003d87);
+  color: white;
+  box-shadow:
+    inset 1px 1px 2px #fff8,
+    0 1px 4px #0003;
+  border-radius: 4px;
+  border: 1px solid #222;
+}
+.socials b.githubBadge {
+  background: linear-gradient(#495563, #142436);
+  font-size: 11px;
+}
+.inquiry,
+.contactApp,
+.networkApp,
+.recycleApp,
+.systemDialog {
+  font-size: 12px;
+  height: 100%;
+  background: var(--face);
+  display: flex;
+  flex-direction: column;
+  color: #111;
+  overflow: auto;
+}
+.contactApp,
+.networkApp {
+  padding: 16px 18px;
+}
+.contactApp .inquiry {
+  flex: auto;
+  min-height: 285px;
+  padding-inline: 0;
+}
+.contactApp .socials {
+  margin: 5px 0;
+}
+.copyEmail {
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.contactDetails {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 10px;
+  min-width: 0;
+}
+.contactDetails span {
+  color: #4e4c42;
+}
+.contactDetails a {
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.networkApp .socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.networkApp .copyEmail {
+  margin-top: 16px;
+}
+.inquiry {
+  padding: 16px;
+  gap: 8px;
+}
+.inquiry label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.inquiry input,
+.inquiry select,
+.inquiry textarea {
+  font-size: 12px;
+  min-width: 0;
+  width: calc(100% - 52px);
+  border: 1px solid #829dbd;
+  padding: 7px;
+  background: white;
+}
+.inquiry textarea {
+  width: 100%;
+  min-height: 100px;
+  flex: auto;
+  resize: vertical;
+  padding: 12px;
+}
+.inquiry > div {
+  margin-top: 6px;
+  gap: 8px 16px;
+}
+.inquiry button {
+  height: 34px;
+}
+.inquiry span {
+  color: #4e4c42;
+}
+.systemDialog {
+  padding: 12px;
+  gap: 3px;
+}
+.systemDialog > div {
+  display: flex;
+  gap: 12px;
+  line-height: 1.5;
+}
+.systemDialog > div > svg {
+  flex-shrink: 0;
+}
+.resumeFile {
+  overflow-wrap: anywhere;
+}
+.systemDialog p {
+  margin: 5px 0 9px;
+}
+.systemDialog label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.systemDialog input {
+  margin: 0 2px 0 0;
+}
+.systemDialog footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: end;
+  gap: 6px;
+  padding-top: 6px;
+}
+.systemDialog .xpButton {
+  min-width: 75px;
+}
+.systemDialog .xpButton:first-child {
+  box-shadow: inset 0 0 0 2px #a3cffe;
+}
+.recycleApp {
+  padding: 6px;
+  gap: 5px;
+}
+.recycleHeader span {
+  display: inline-block;
+  width: 80%;
+  background: white;
+  border: 1px inset #ccc;
+  padding: 3px;
+}
+.recycleApp > div + div {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: white;
+  border: 2px inset white;
+}
+@container (max-width:530px) {
+  .profilePage {
+    padding: 22px 14px;
+  }
+  .profilePage .avatar {
+    width: 80px;
+  }
+  .profilePage .identity {
+    gap: 13px;
+    font-size: 14px;
+  }
+  .profilePage .identity h1 {
+    font-size: 19px;
+  }
+  .profilePage small {
+    display: block;
+    float: none;
+    margin: 0 0 4px;
+  }
+  .profilePage article {
+    padding: 14px;
+  }
+  .profilePage h2 {
+    padding-inline: 14px;
+  }
+  .facts {
+    display: block;
+  }
+  .facts div,
+  .facts div + div {
+    padding: 5px 0;
+    border: 0;
+  }
+  .facts p {
+    display: inline;
+    margin-left: 8px;
+  }
+  .profilePage .actions {
+    gap: 10px;
+  }
+  .socials {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@container (max-width: 400px) {
+  .profilePage .actions .gloss {
+    width: 100%;
+  }
+  .status {
+    height: auto;
+    align-items: stretch;
+  }
+  .status span {
+    display: flex;
+    align-items: center;
+    min-height: 19px;
+    height: auto;
+    white-space: normal;
+  }
+}
+@media (max-width: 720px) {
+  .systemDialog .xpButton,
+  .copyEmail .xpButton,
+  .socials a {
+    min-height: 34px;
+  }
+  .contactDetails {
+    row-gap: 10px;
+  }
+  .systemDialog label {
+    min-height: 24px;
+  }
+}
+.mobileHelp {
+  display: none;
+}
+@media (max-width: 720px) {
+  .desktopHelp {
+    display: none;
+  }
+  .mobileHelp {
+    display: block;
+  }
+}

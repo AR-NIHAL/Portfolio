@@ -1,0 +1,170 @@
+.point-cube, .touch-arrow { display: none; }
+@media (min-width: 1800px) {
+  .controls, .inspect { font-size: 12px; }
+  .identity { font-size: 18px; }
+  .talk { min-height: 48px; padding-inline: 23px; font-size: 16px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  :root { --edge: 4vw; --inset: 6.5vw; }
+  .inspect { right: 6vw; }
+  .inspect-leader { width: 4vw; }
+  .inspect-label { font-size: 9px; }
+  .project-row { gap: 10px; }
+  .chapter-projects { width: 43vw; }
+  .chapter .description { font-size: 15px; }
+  .chapter-home .description { width: 36vw; }
+  .site[data-active="1"] .inspect-leader, .site[data-active="1"] .inspect-label { display: none; }
+  .site[data-active="1"] .inspect { right: 15vw; }
+}
+@media (max-width: 760px) {
+  :root { --edge: 5.45vw; --inset: 8vw; --head: max(70px, 9svh); --foot: max(66px, 8.3svh); }
+  .identity { gap: 8px; font-size: 14px; }
+  .mark { width: 31px; }
+  .talk { font-size: 13px; padding: 0 15px; gap: 12px; min-height: 39px; }
+  .talk svg { width: 15px; }
+  .menu-action { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -8px 0 8px; }
+  .menu-action svg { width: 23px; height: 23px; }
+  .main-nav {
+    display: none; background: var(--bed); border: 1px solid var(--hairline); transform: none;
+    top: calc(100% - 4px); left: auto; right: 0; width: min(260px, 83vw);
+    border-radius: 17px; box-shadow: 0 12px 34px #09090938; gap: 0; overflow: hidden;
+  }
+  .main-nav a { padding: 16px 25px; font-size: 17px; border-bottom: 1px solid var(--hairline); }
+  .main-nav a:last-child { border-bottom: none; }
+  .main-nav a::after { left: auto; right: 16px; top: calc(50% - 3px); }
+  .main-nav.is-open { display: grid; }
+  .menu-scrim { display: block; z-index: 5; background: #08080948; }
+  .controls { font-size: 9px; letter-spacing: .09em; }
+  .segments { gap: 2px; }
+  .segments a { width: 24px; }
+  .progress { gap: 10px; font-size: 10px; }
+  .frame i { width: 11px; height: 11px; }
+  .sound { gap: 9px; }
+  .separator { margin-left: 8px; }
+  .wave { gap: 2px; }
+  .motion { width: 34px; }
+  .scroll-cue { gap: 8px; letter-spacing: .1em; }
+  .inspect .inspect-leader, .inspect .inspect-label { display: none; }
+}
+@media (max-aspect-ratio: 91/100), (max-width: 760px) and (max-aspect-ratio: 11/10) {
+  .shade {
+    background: linear-gradient(0deg, #020203 0%, rgb(2 2 3 / 96%) 15%, rgb(1 1 2 / 58%) 43%, transparent 61%),
+      linear-gradient(180deg, #0008, transparent 17%), radial-gradient(ellipse at 7% 65%, #0008, transparent 54%);
+  }
+  .site[data-active="2"] .shade { background: linear-gradient(to top,#030305 0%, #030305e8 28%, #04040784 50%,transparent 72%); }
+  .haze { background: radial-gradient(ellipse 65% 13% at 50% 49%,#8abcce69,transparent 91%),
+    linear-gradient(0deg,#030305 28%,transparent 53%); }
+  .storm { object-position: 39% 50%; }
+  .stage .storm { height: 70%; }
+  .stage::after {
+    background: linear-gradient(0deg,#e4e5e8 0%,#e2e3e6 21%,rgb(224 225 228 / 77%) 34%,transparent 56%);
+  }
+  .daylight::after {
+    background: linear-gradient(0deg, #e4e5e8, #e2e3e6 21%, rgb(224 225 228 / 78%) 36%,transparent 56%);
+  }
+  .chapter-home, .chapter-about, .chapter-projects, .chapter-contact {
+    top: auto; margin: 0; right: auto; left: var(--inset); bottom: calc(var(--foot) + 4.5svh);
+    text-align: left; width: calc(100% - var(--inset) * 2);
+  }
+  .chapter h1 { font-size: clamp(66px, min(21vw,10.95svh),124px); line-height: .94; margin-block: .18em .21em; }
+  .chapter h2 { font-size: clamp(55px,min(14.1vw,8.36svh),106px); margin-block: .22em .24em; text-align: left; }
+  .chapter .kicker { font-size: 10px; letter-spacing: .155em; gap: 12px; justify-content: start; }
+  .chapter .kicker::before { width: 24px; }
+  .chapter .description { font-size: clamp(14px,min(3.75vw, 1.95svh),18px); width: min(100%,28em); margin-left: 0; line-height: 1.5; }
+  .chapter-about { bottom: calc(var(--foot) + 2.6svh); }
+  .text-link { margin-top: 1.2svh; font-size: 14px; gap: 9px; }
+  .chapter-projects { bottom: calc(var(--foot) + 3.35svh); }
+  .chapter-projects h2 { font-size: clamp(36px,min(11.47vw,6.76svh),82px); margin-bottom: .47em; }
+  .project-row { min-height: clamp(49px,7.22svh,83px); padding-inline: 0; gap: 11px; }
+  .project-name { font-size: clamp(20px,5.35vw,32px); }
+  .project-type { font-size: clamp(11px, 3.05vw, 16px); }
+  .project-row svg { width: 17px; }
+  .chapter-contact { bottom: calc(var(--foot) + 6svh); }
+  .chapter-contact .kicker { color: #684418; }
+  .chapter-contact h2 { font-size: clamp(38px,11.9vw,86px); }
+  .desktop-break { display: none; }
+  .contact-tools { justify-content: start; margin-top: 2.35svh; }
+  .contact-tools a { font-size: clamp(16px, 5vw, 28px); gap: 9px; }
+  .copy-result { right: auto; left: 0; font-size: 12px; }
+  .site .inspect, .site[data-active="1"] .inspect, .site[data-active="2"] .inspect {
+    top: 39%; right: var(--inset); left: auto; padding: 4px;
+  }
+  .site[data-active="2"] .inspect { top: 27%; }
+  .inspect-label, .inspect-leader { display: none; }
+  .inspect-point { height: 39px; width: 39px; background: #160e08e3; }
+  .point-cube, .touch-arrow { display: block; }
+  .inspect .point-cube { width: 20px; }
+  .point-plus, .mouse { display: none; }
+}
+@media (max-width: 560px) {
+  .scroll-cue { width: 36px; min-height: 48px; font-size: 0; gap: 0; }
+  .mouse { display: none; }
+  .touch-arrow { display: block; }
+  .scroll-cue svg { width: 23px; height: 23px; }
+  .frame { left: calc(var(--edge) - 3px); right: calc(var(--edge) - 3px); }
+  .motion { width: 36px; }
+  .segments a { width: 24px; }
+  .progress { gap: 8px; }
+  .chapter-home .description { max-width: 24em; }
+}
+@media (max-height: 735px) and (min-aspect-ratio: 11/10) {
+  :root { --head: clamp(54px,11.65svh,78px); --foot: clamp(46px,10.1svh,68px); --edge: 4vw; --inset: 6.5vw; }
+  .chapter-home, .chapter-about { bottom: calc(var(--foot) + 5svh); }
+  .chapter h1 { font-size: min(9.4vw,15.3svh); }
+  .chapter h2 { font-size: min(7.95vw,12.8svh); }
+  .chapter-projects { width: 43vw; margin-top: -21svh; }
+  .chapter-projects h2 { font-size: min(5.6vw, 8.6svh); }
+  .project-row { min-height: 8.7svh; }
+  .chapter .description { font-size: clamp(12px,2.18svh,15px); }
+  .chapter-about .description { width: min(41vw,28em); }
+  .chapter-contact { top: 25svh; }
+  .chapter-contact h2 { font-size: min(7vw,12.5svh); }
+  .contact-tools { margin-top: 2.4svh; }
+  .talk { min-height: 36px; font-size: 13px; }
+  .inspect-label { font-size: 9px; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 11/10) {
+  :root { --head: 52px; --foot: 43px; --inset: 6.25vw; }
+  .identity { font-size: 12px; gap: 8px; }
+  .mark { width: 25px; }
+  .talk { min-height: 32px; font-size: 12px; padding: 0 14px; }
+  .chapter .kicker { font-size: 9px; }
+  .chapter .description { font-size: 12px; line-height: 1.35; }
+  .chapter-about .description { width: 43vw; }
+  .chapter-about h2 { font-size: 11.3svh; }
+  .chapter-about { bottom: calc(var(--foot) + 2svh); }
+  .chapter-projects { margin-top: -25svh; }
+  .chapter-contact { top: 21svh; }
+  .project-row { min-height: 11svh; gap: 8px; }
+  .project-name { font-size: 18px; }
+  .project-type { font-size: 11px; }
+  .text-link { margin-top: 5px; padding: 4px 0; font-size: 12px; }
+  .inspect-label, .inspect-leader { display: none; }
+  .site .inspect { right: 12vw; }
+  .site[data-active="2"] .inspect { left: 14vw; }
+  .inspect-point { width: 32px; height: 32px; }
+  .contact-tools { margin-top: 6px; }
+  .contact-tools a { font-size: 15px; }
+  .copy { width: 34px; height: 34px; }
+}
+@media (max-height: 660px) and (max-aspect-ratio: 11/10) {
+  :root { --head: 59px; --foot: 56px; }
+  .chapter h1 { font-size: 10.6svh; }
+  .chapter .description { font-size: 13px; line-height: 1.39; }
+  .chapter-about h2 { font-size: 8.2svh; }
+  .chapter-about .description { max-width: 100%; }
+  .chapter-projects h2, .chapter-contact h2 { font-size: min(11.2vw,6.9svh); }
+  .project-row { min-height: 7.7svh; }
+}
+@media (max-width: 359px) {
+  .progress .segments { display: none; }
+  .progress span + .segments + span::before { content: '/'; margin-right: 8px; }
+  .wave { gap: 1.6px; }
+  .sound { gap: 6px; }
+  .controls { font-size: 8px; }
+  .progress, .inspect-label { font-size: 9px; }
+  .project-row { gap: 7px; }
+  .project-type { font-size: 10px; }
+  .contact-tools { gap: 9px; }
+  .chapter-contact .copy { width: 36px; height: 36px; }
+}

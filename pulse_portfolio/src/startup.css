@@ -1,0 +1,18 @@
+.desktop.booting .iconArea,
+.desktop.booting .frame,
+.desktop.booting + .taskbar {
+  /* Keep the controls painted under the opaque CRT. A fully transparent
+     layer is culled, leaving all the first-paint work for the reveal. */
+  opacity: 0.005;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desktop:not(.booting) .iconArea,
+  .desktop:not(.booting) + .taskbar {
+    transition: opacity 140ms ease-out;
+  }
+  .desktop:not(.booting) .frame {
+    transition: opacity 190ms ease-out 100ms;
+  }
+}

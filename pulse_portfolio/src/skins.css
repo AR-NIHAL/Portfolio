@@ -1,0 +1,190 @@
+/* The source gradients remain in desktop.css, personal.css and home.css.
+   Regenerate this section and the small transparent assets with
+   node scripts/render-skins.mjs after changing those surfaces. */
+/* skin coordinates */
+:root {
+  --skin-bevel: url('/skins/controls.png') 1.694915% 0.952381% / 190.769231% 347.058824% no-repeat;
+  --skin-glare: url('/skins/controls.png') 87.179487% 0.847458% / 269.565217% 500% no-repeat;
+  --skin-caption: url('/skins/controls.png') 95.081967% 0.877193% / 6200% 440.298507% no-repeat;
+  --skin-metal: url('/skins/controls.png') 1.183432% 41.552511% / 313.924051% 388.157895% no-repeat;
+  --skin-cream: url('/skins/controls.png') 41.463415% 35.40856% / 576.744186% 776.315789% no-repeat;
+  --skin-silver: url('/skins/controls.png') 1.5625% 62.408759% / 206.666667% 1404.761905% no-repeat;
+  --skin-red: url('/skins/controls.png') 98.4375% 62.408759% / 206.666667% 1404.761905% no-repeat;
+  --skin-start: url('/skins/controls.png') 1.015228% 70% / 486.27451% 1966.666667% no-repeat;
+  --skin-tray: url('/skins/controls.png') 30.481283% 70% / 406.557377% 1966.666667% no-repeat;
+  --skin-current: url('/skins/controls.png') 73.493976% 69.257951% / 302.439024% 2458.333333% no-repeat;
+  --skin-title: url('/skins/controls.png') 85.245902% 69.875223% / 6200% 2034.482759% no-repeat;
+  --skin-taskbar: url('/skins/controls.png') 88.52459% 70% / 6200% 1966.666667% no-repeat;
+  --skin-control: url('/skins/controls.png') 93.920335% 68.651489% / 2610.526316% 3105.263158% no-repeat;
+  --skin-close: url('/skins/controls.png') 0.838574% 75.30648% / 2610.526316% 3105.263158% no-repeat;
+  --skin-grip: url('/skins/controls.png') 6.431535% 74.652778% / 3542.857143% 4214.285714% no-repeat;
+  --skin-thumb: url('/skins/controls.png') 11.018711% 77.060932% / 3306.666667% 1843.75% no-repeat;
+  --skin-up: url('/skins/controls.png') 15.800416% 74.782609% / 3306.666667% 3933.333333% no-repeat;
+  --skin-down: url('/skins/controls.png') 20.582121% 74.782609% / 3306.666667% 3933.333333% no-repeat;
+  --skin-key: url('/skins/controls.png') 25.523013% 74.265976% / 2755.555556% 5363.636364% no-repeat;
+  --skin-power: url('/skins/controls.png') 31.092437% 75.438596% / 2480% 2950% no-repeat;
+  --skin-silver-shade: url('/skins/controls.png') 68.75% 83.333333% / 206.666667% 797.297297% no-repeat;
+  --skin-red-shade: url('/skins/controls.png') 1.5625% 99.224806% / 206.666667% 797.297297% no-repeat;
+}
+/* end coordinates */
+
+/* Only the desktop and initial Home window are painted during the BIOS. */
+.shortcut {
+  text-shadow: 1px 1px #010d2d;
+}
+.shortcut svg {
+  filter: none;
+}
+.taskbar {
+  background: #2454c5 var(--skin-taskbar);
+  box-shadow: none;
+}
+.taskbar > .start {
+  background: #299428 var(--skin-start);
+  box-shadow: none;
+  text-shadow: 1px 1px #143a12;
+}
+.taskbar > .tray {
+  background: #019af1 var(--skin-tray);
+  box-shadow: none;
+}
+.tray .lang {
+  box-shadow: none;
+}
+.tasks .current {
+  background: #2052b5 var(--skin-current);
+  box-shadow: none;
+}
+
+#frame-home.active {
+  background: #034fdc;
+  box-shadow: none;
+}
+#frame-home.active:not(.max)::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -1px;
+  border: 0 solid transparent;
+  border-image: url('/skins/shadow.png') 36 / 36px / 28px stretch;
+}
+#frame-home.active > .bar {
+  background: #055cef var(--skin-title);
+  text-shadow: 1px 1px #003385;
+}
+#frame-home .bar button {
+  background: #256de0 var(--skin-control);
+  box-shadow: none;
+}
+#frame-home .bar .close {
+  background: #e64411 var(--skin-close);
+}
+#frame-home .grip {
+  background: var(--skin-grip);
+  clip-path: none;
+}
+#frame-home .status span {
+  box-shadow: none;
+  outline: 1px solid #ceccbd;
+  outline-offset: -1px;
+}
+.homeScroll::-webkit-scrollbar-thumb:not(:hover) {
+  background: #c5d5fc var(--skin-thumb);
+  box-shadow: none;
+}
+.homeScroll::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background: #d1dcf9 var(--skin-up);
+  box-shadow: none;
+}
+.homeScroll::-webkit-scrollbar-button:single-button:vertical:increment {
+  background: #d1dcf9 var(--skin-down);
+  box-shadow: none;
+}
+
+.hero.metal {
+  background: url('/brushed-metal.webp'), #c3c8ce var(--skin-metal);
+}
+.primaryActions {
+  isolation: isolate;
+}
+.primaryActions .gloss {
+  position: relative;
+  background: #d7d9e0 var(--skin-silver);
+  box-shadow: none;
+  text-shadow: 0 1px #fff8;
+}
+.primaryActions .gloss.red {
+  background: #c61926 var(--skin-red);
+  text-shadow: 0 1px #71020f;
+}
+.primaryActions .gloss::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -16px calc(-7.142857% - 1px);
+  z-index: -1;
+  background: var(--skin-silver-shade);
+}
+.primaryActions .gloss.red::before {
+  background: var(--skin-red-shade);
+}
+.primaryActions i {
+  background: #fff7f7;
+  box-shadow: none;
+}
+
+/* Keep the real image, channel caption, indicator and buttons live over
+   the casing. The transparent margin contains its outer shadow. */
+.hero .tvPanel {
+  isolation: isolate;
+  box-shadow: none;
+}
+.hero .tvPanel::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: -3.47222% -2.5%;
+  background: url('/skins/tv.webp') center / 100% 100% no-repeat;
+}
+.hero .screw {
+  display: none;
+}
+.hero .tvHousing {
+  background: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+.hero .tvBevel {
+  background: #d0cbb9 var(--skin-bevel);
+  box-shadow: none;
+}
+.hero .tvGlass {
+  box-shadow: none;
+  outline: 1px solid #413f38;
+}
+.hero .tvGlass::after {
+  background: url('/skins/scan.png') repeat, var(--skin-glare);
+  box-shadow: none;
+}
+.hero .tvCaption {
+  background: var(--skin-caption);
+}
+.hero .tvKeys > i {
+  background: url('/skins/vent.png') repeat;
+}
+.hero .tvKeys > span,
+.hero .tvKeys > div,
+.hero .tvKeys button,
+.hero .tvKeys .lit {
+  box-shadow: none;
+}
+.hero .tvKeys > div button:not(:hover) {
+  background: #ece8d6 var(--skin-key);
+}
+.hero .tvPower:not(:hover) {
+  background: #e2deca var(--skin-power);
+}
+.homeApp .hero + .cream {
+  background: #f5f1e8 var(--skin-cream);
+}
